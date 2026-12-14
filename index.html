@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Advik #88 Match Centre</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f5c3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Advik 88">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: proud, sporty, live-score app — opened from an Instagram bio link, so phone first.
+   IDEA: a stadium scoreboard + player card, like a match-centre app.
+   PICTURE: the player card with a huge #88 and the headline numbers for the chosen team/season.
+   COLOUR and TYPE: pitch green dominant, white ink, lime accent; Barlow Condensed numerals, Inter body.
+   LAYOUT: one column up to 760px: card, sticky team chips, stats, by-team table, form, chart, matches, upcoming. */
+:root{color-scheme:light dark;--bg:light-dark(#eef3ef,#0b1410);--card:light-dark(#ffffff,#13201a);--ink:light-dark(#0e1a14,#eef5f0);--mute:light-dark(#5b6b62,#93a69b);--line:light-dark(#dbe5de,#22332a);--pitch:#0f5c3a;--pitch2:#0a4129;--gbar:light-dark(#0f5c3a,#2fb371);--lime:#c6f24e;--win:#1f9d55;--draw:#8a8f8c;--loss:#d6453d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px calc(48px + env(safe-area-inset-bottom))}
+.num{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-variant-numeric:tabular-nums}
+h2{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:28px 0 12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.muted{color:var(--mute);font-size:14px}
+button,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:radial-gradient(120% 90% at 85% 10%,#1b7a4f 0,var(--pitch) 45%,var(--pitch2) 100%);color:#fff;position:relative;overflow:hidden}
+.hero svg.lines{position:absolute;inset:0;width:100%;height:100%;opacity:.15}
+.hin{position:relative;max-width:760px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 14px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.tag{display:inline-block;background:var(--lime);color:#0b2a1a;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px}
+.hin h1{font:800 clamp(44px,12vw,76px)/.95 "Barlow Condensed",sans-serif;margin:10px 0 4px}
+.sub{opacity:.9;font-size:15px}
+.big88{font:800 clamp(100px,30vw,190px)/.8 "Barlow Condensed",sans-serif;color:transparent;-webkit-text-stroke:3px var(--lime)}
+.season{margin-top:12px}
+.season select{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:8px 12px;min-height:44px;max-width:100%}
+.season select option{color:#000}
+.headline{position:relative;max-width:760px;margin:0 auto;padding:0 14px 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.headline div{background:rgba(0,0,0,.22);border-radius:14px;padding:10px 12px}
+.headline b{display:block;font:800 clamp(34px,10vw,52px)/1 "Barlow Condensed",sans-serif}
+.headline span{font-size:13px;opacity:.88}
+</style>
+<header class="hero">
+  <svg class="lines" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.5"><rect x="5" y="5" width="390" height="190"/><line x1="200" y1="5" x2="200" y2="195"/><circle cx="200" cy="100" r="34"/><rect x="5" y="50" width="56" height="100"/><rect x="339" y="50" width="56" height="100"/></g></svg>
+  <div class="hin">
+    <div>
+      <span class="tag" id="posTag">Team Chicago</span>
+      <h1>Advik</h1>
+      <div class="sub" id="heroSub">Match centre</div>
+      <div class="season"><label for="seasonSel" class="sub" style="display:block;margin-bottom:4px">Season</label><select id="seasonSel"></select></div>
+    </div>
+    <div class="big88" aria-label="Shirt number 88">88</div>
+  </div>
+  <div class="headline" id="headline"></div>
+</header>
+
+<style>
+.chips{position:sticky;top:0;padding-top:env(safe-area-inset-top,0);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.chips .in{max-width:760px;margin:0 auto;padding:10px 14px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips .in::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--pitch);color:#fff;border-color:var(--pitch)}
+</style>
+<nav class="chips" aria-label="Team"><div class="in" id="teams"></div></nav>
+
+<main class="wrap">
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.st b{display:block;font-size:30px;line-height:1}
+.st span{font-size:13px;color:var(--mute);line-height:1.25;display:block;margin-top:4px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<h2 id="statsTitle">Overall stats</h2>
+<div class="grid" id="stats"></div>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:13px;color:var(--mute);font-weight:600;text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+tr:last-child td{border-bottom:0}
+tfoot td{font-weight:700}
+td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px;text-align:left}
+.scroll{overflow-x:auto}
+@media(max-width:420px){table{font-size:14px}td,th{padding:8px 5px}}
+</style>
+<section id="byTeamSec">
+<h2 id="byTitle">By team</h2>
+<div class="panel scroll" style="padding:6px 10px"><table id="byTeam"></table></div>
+<p class="muted" id="byFormat" style="margin:10px 2px 0"></p>
+</section>
+
+<style>
+.form{display:flex;gap:8px;flex-wrap:wrap}
+.pill{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;font:800 20px "Barlow Condensed",sans-serif}
+.W{background:var(--win)}.D{background:var(--draw)}.L{background:var(--loss)}
+</style>
+<h2>Recent form</h2>
+<div class="panel"><div class="form" id="form"></div><p class="muted" id="formNote" style="margin:10px 0 0"></p></div>
+
+<style>
+.chart{display:flex;align-items:flex-end;gap:4px;height:170px;border-bottom:1px solid var(--line)}
+.col{flex:1 1 0;display:flex;flex-direction:column-reverse;height:100%;gap:2px}
+.seg{border-radius:3px}.g{background:var(--gbar)}.a{background:var(--lime)}
+.xl{display:flex;gap:4px;margin-top:6px}.xl span{flex:1 1 0;text-align:center;font-size:12px;color:var(--mute);white-space:nowrap;overflow:visible}
+.legend{display:flex;gap:16px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style>
+<h2>Goals and assists by match</h2>
+<div class="panel"><div class="chart" id="chart" role="img" aria-label="Goals and assists per match"></div><div class="xl" id="xl"></div>
+<div class="legend"><span><i class="g"></i>Goals</span><span><i class="a"></i>Assists</span></div></div>
+
+<style>
+.match{border-top:1px solid var(--line)}
+.match:first-child{border-top:0}
+.mrow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;background:none;border:0;color:inherit;text-align:left;padding:12px 2px;min-height:64px;cursor:pointer}
+.date{font-size:13px;color:var(--mute);line-height:1.2;text-align:center}
+.date b{display:block;font:800 24px/1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.opp{font-weight:600;line-height:1.3}
+.opp small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.mine{display:flex;gap:4px;font-size:12px;font-weight:700;margin-top:4px}
+.mine span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.sc{font:800 24px "Barlow Condensed",sans-serif;padding:2px 10px;border-radius:8px;color:#fff;white-space:nowrap}
+.det{padding:0 2px 14px 58px;font-size:15px}
+.det ul{margin:4px 0 8px;padding-left:18px}
+.det a{color:inherit;font-weight:700}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);text-decoration:none}
+.links a.hl{background:var(--pitch);color:#fff;border-color:var(--pitch)}
+.potm{display:inline-block;background:var(--lime);color:#0b2a1a;border-radius:6px;font-size:12px;font-weight:700;padding:0 6px;margin-left:6px;vertical-align:2px}
+.filters{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.filters button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:480px){.det{padding-left:2px}}
+</style>
+<h2>Matches</h2>
+<div class="filters" id="filters">
+  <button data-f="all" aria-pressed="true">All</button>
+  <button data-f="scored" aria-pressed="false">He scored</button>
+  <button data-f="W" aria-pressed="false">Wins</button>
+  <button data-f="7v7" aria-pressed="false">7v7</button>
+  <button data-f="9v9" aria-pressed="false">9v9</button>
+</div>
+<div class="panel" style="padding:2px 12px" id="matches"></div>
+
+<section id="upSec" hidden><h2>Coming up</h2>
+<div class="panel" style="padding:2px 12px" id="upcoming"></div></section>
+<p class="muted" style="margin-top:28px">Stats kept by family. Follow on Instagram for highlights.</p>
+</main>
+
+<script id="data" type="application/json">
+{
+"player": {
+"name": "Advik",
+"number": 88
+},
+"teams": [
+"U9 Academy Strike",
+"U9 Academy Swoosh",
+"U10 Academy Strike",
+"U10 Academy Aero",
+"U10 Academy Swoosh",
+"U11 Academy Strike"
+],
+"matches": [
+{
+"season": "Fall 2026",
+"team": "U10 Academy Strike",
+"date": "2026-11-08",
+"venue": "A",
+"opp": "Evolution SC Pre-Academy",
+"comp": "YSSL Fall League",
+"round": "Match 8",
+"gf": 6,
+"ga": 0,
+"goals": 5,
+"assists": 0,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=uYIrfLqWlaY"
+},
+{
+"season": "Fall 2026",
+"team": "U10 Academy Strike",
+"date": "2026-11-07",
+"venue": "H",
+"opp": "BSC Raiders 16/17",
+"comp": "YSSL Fall League",
+"round": "Match 7",
+"gf": 10,
+"ga": 4,
+"goals": 3,
+"assists": 2,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=WhAbBYa-uF4"
+},
+{
+"season": "Fall 2026",
+"team": "U10 Academy Strike",
+"date": "2026-10-24",
+"venue": "A",
+"opp": "Spiders FC 16/17 Aztec Select",
+"comp": "YSSL Fall League",
+"round": "Match 5",
+"gf": 4,
+"ga": 3,
+"goals": 2,
+"assists": 2,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=RYinTZuS4c4"
+},
+{
+"season": "Fall 2026",
+"team": "U10 Academy Strike",
+"date": "2026-10-18",
+"venue": "H",
+"opp": "Spiders FC 16/17 Black",
+"comp": "YSSL Fall League",
+"round": "Match 4",
+"gf": 3,
+"ga": 5,
+"goals": 3,
+"assists": 0,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=qEPGhWqMy1U"
+},
+{
+"season": "Fall 2026",
+"team": "U10 Academy Strike",
+"date": "2026-10-11",
+"venue": "N",
+"opp": "Chicago Empire FC Girls U10 Gold",
+"comp": "Puma Fall Classic",
+"round": "Final",
+"gf": 1,
+"ga": 0,
+"goals": 1,
+"assists": 0,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=09V3ZY3_HOs"
+},
+{
+"season": "Fall 2026",
+"team": "U10 Academy Strike",
+"date": "2026-10-11",
+"venue": "N",
+"opp": "Chicago Empire FC Boys U9 Gold 1",
+"comp": "Puma Fall Classic",
+"round": "Match 3",
+"gf": 6,
+"ga": 2,
+"goals": 3,
+"assists": 0,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=sxNKHfFieLQ"
+},
+{
+"season": "Fall 2026",
+"team": "U10 Academy Strike",
+"date": "2026-10-10",
+"venue": "N",
+"opp": "Chicago Empire FC Boys U10 Gold 2",
+"comp": "Puma Fall Classic",
+"round": "Match 2",
+"gf": 6,
+"ga": 2,
+"goals": 3,
+"assists": 0,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=EqPsuD1Zwyw"
+},
+{
+"season": "Fall 2026",
+"team": "U10 Academy Strike",
+"date": "2026-10-10",
+"venue": "N",
+"opp": "Chicago Empire FC Girls U10 Gold",
+"comp": "Puma Fall Classic",
+"round": "Match 1",
+"gf": 4,
+"ga": 1,
+"goals": 4,
+"assists": 0,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=EKaz_jxsg0Y"
+},
+{
+"season": "Fall 2026",
+"team": "U10 Academy Strike",
+"date": "2026-10-03",
+"venue": "H",
+"opp": "Rush Oswego 16/17 Premier",
+"comp": "YSSL Fall League",
+"round": "Match 3",
+"gf": 7,
+"ga": 2,
+"goals": 5,
+"assists": 0,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=2tW3C59I-e8"
+},
+{
+"season": "Fall 2026",
+"team": "U10 Academy Strike",
+"date": "2026-09-26",
+"venue": "A",
+"opp": "Rush South 16/17 Premier 1",
+"comp": "YSSL Fall League",
+"round": "Match 2",
+"gf": 6,
+"ga": 4,
+"goals": 1,
+"assists": 0,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=hsP3_fH-ceM"
+},
+{
+"season": "Fall 2026",
+"team": "U10 Academy Strike",
+"date": "2026-09-12",
+"venue": "A",
+"opp": "Spiders FC 16/17 Black",
+"comp": "YSSL Fall League",
+"round": "Match 1",
+"gf": 4,
+"ga": 10,
+"goals": 3,
+"assists": 0,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=CrKCFd2kJZk"
+},
+{
+"season": "Fall 2026",
+"team": "U10 Academy Strike",
+"date": "2026-08-29",
+"venue": "N",
+"opp": "SAA United",
+"comp": "Schaumburg Soccerfest",
+"round": "Match 2",
+"gf": 5,
+"ga": 0,
+"goals": 3,
+"assists": 0,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=t4ESupxSYpk"
+},
+{
+"season": "Fall 2026",
+"team": "U10 Academy Strike",
+"date": "2026-08-29",
+"venue": "N",
+"opp": "PSG City U10 Boys Pre Academy",
+"comp": "Schaumburg Soccerfest",
+"round": "Match 1",
+"gf": 3,
+"ga": 1,
+"goals": 1,
+"assists": 1,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=sfmK6R4MPbM"
+},
+{
+"season": "Summer 2026",
+"team": "U10 Academy Strike",
+"date": "2026-07-30",
+"venue": "A",
+"opp": "Chicago City West SC",
+"comp": "USL Youth Summer League",
+"round": "Match 6",
+"gf": 5,
+"ga": 8,
+"goals": 2,
+"assists": 2,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=8MIpj0FXJJU"
+},
+{
+"season": "Summer 2026",
+"team": "U11 Academy Strike",
+"date": "2026-07-30",
+"venue": "A",
+"opp": "Chicago City West",
+"comp": "USL Youth Summer League (U11)",
+"round": "Match 8",
+"gf": 1,
+"ga": 5,
+"goals": 1,
+"assists": 0,
+"format": "9v9",
+"full": "https://www.youtube.com/watch?v=L2VK5l1GEoo"
+},
+{
+"season": "Summer 2026",
+"team": "U10 Academy Strike",
+"date": "2026-07-24",
+"venue": "A",
+"opp": "Bloomingdale Lightning",
+"comp": "USL Youth Summer League",
+"round": "Match 5",
+"gf": 2,
+"ga": 6,
+"goals": 2,
+"assists": 0,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=DzT6iBcVNVI"
+},
+{
+"season": "Summer 2026",
+"team": "U11 Academy Strike",
+"date": "2026-07-18",
+"venue": "N",
+"opp": "Toledo Villa",
+"comp": "USL Youth Summer League (U11)",
+"round": "Match 7",
+"gf": 3,
+"ga": 4,
+"goals": 3,
+"assists": 0,
+"format": "9v9",
+"full": "https://www.youtube.com/watch?v=5luj0ybUmNY"
+},
+{
+"season": "Summer 2026",
+"team": "U11 Academy Strike",
+"date": "2026-07-18",
+"venue": "N",
+"opp": "DBSS Ohio",
+"comp": "USL Youth Summer League (U11)",
+"round": "Match 6",
+"gf": 6,
+"ga": 0,
+"goals": 3,
+"assists": 0,
+"format": "9v9",
+"full": "https://www.youtube.com/watch?v=nWGQVdIk48E"
+},
+{
+"season": "Summer 2026",
+"team": "U11 Academy Strike",
+"date": "2026-07-11",
+"venue": "N",
+"opp": "Liverpool FC",
+"comp": "USL Youth Summer League (U11)",
+"round": "Match 5",
+"gf": 0,
+"ga": 6,
+"goals": 0,
+"assists": 0,
+"format": "9v9",
+"full": "https://www.youtube.com/watch?v=CNCqhVwxTsQ"
+},
+{
+"season": "Summer 2026",
+"team": "U11 Academy Strike",
+"date": "2026-07-10",
+"venue": "N",
+"opp": "Cleveland Force",
+"comp": "USL Youth Summer League (U11)",
+"round": "Match 4",
+"gf": 0,
+"ga": 10,
+"goals": 0,
+"assists": 0,
+"format": "9v9",
+"full": "https://www.youtube.com/watch?v=opMa-Gk0sb8"
+},
+{
+"season": "Summer 2026",
+"team": "U11 Academy Strike",
+"date": "2026-07-10",
+"venue": "N",
+"opp": "Rush Wisconsin",
+"comp": "USL Youth Summer League (U11)",
+"round": "Match 3",
+"gf": 1,
+"ga": 6,
+"goals": 0,
+"assists": 0,
+"format": "9v9",
+"full": "https://www.youtube.com/watch?v=sbZPm8iWNuk"
+},
+{
+"season": "Summer 2026",
+"team": "U10 Academy Strike",
+"date": "2026-07-10",
+"venue": "H",
+"opp": "WCOB FC",
+"comp": "USL Youth Summer League",
+"round": "Match 4",
+"gf": 4,
+"ga": 6,
+"goals": 2,
+"assists": 1,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=fUzqPM2s0Mw"
+},
+{
+"season": "Summer 2026",
+"team": "U10 Academy Strike",
+"date": "2026-06-28",
+"venue": "A",
+"opp": "Crystal Lake Force FC",
+"comp": "USL Youth Summer League",
+"round": "Match 3",
+"gf": 2,
+"ga": 7,
+"goals": 2,
+"assists": 0,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=7nR7Lb88Q34"
+},
+{
+"season": "Summer 2026",
+"team": "U10 Academy Strike",
+"date": "2026-06-27",
+"venue": "H",
+"opp": "Chicago Land United",
+"comp": "USL Youth Summer League",
+"round": "Match 2",
+"gf": 0,
+"ga": 3,
+"goals": 0,
+"assists": 0,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=hloe7Hn0hy8"
+},
+{
+"season": "Summer 2026",
+"team": "U11 Academy Strike",
+"date": "2026-06-21",
+"venue": "H",
+"opp": "WCOB",
+"comp": "USL Youth Summer League (U11)",
+"round": "Match 2",
+"gf": 0,
+"ga": 2,
+"goals": 0,
+"assists": 0,
+"format": "9v9",
+"full": "https://www.youtube.com/watch?v=VSXWraHnFmk"
+},
+{
+"season": "Summer 2026",
+"team": "U10 Academy Strike",
+"date": "2026-06-19",
+"venue": "A",
+"opp": "Chicago City SC South",
+"comp": "USL Youth Summer League",
+"round": "Match 1",
+"gf": 5,
+"ga": 6,
+"goals": 3,
+"assists": 0,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=_pE_mjv4_dw"
+},
+{
+"season": "Spring 2026",
+"team": "U9 Academy Swoosh",
+"date": "2026-06-07",
+"venue": "A",
+"opp": "UESC Plainfield Select Green",
+"comp": "YSSL Spring League",
+"round": "",
+"gf": 4,
+"ga": 3,
+"goals": 1,
+"assists": 1,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=kgdC2qYGZeE"
+},
+{
+"season": "Spring 2026",
+"team": "U9 Academy Strike",
+"date": "2026-06-07",
+"venue": "A",
+"opp": "UESC - BSC Raiders 2017 Black",
+"comp": "YSSL Spring League",
+"round": "Match 8",
+"gf": 4,
+"ga": 1,
+"goals": 3,
+"assists": 0,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=SukgFmhUddw"
+},
+{
+"season": "Spring 2026",
+"team": "U9 Academy Strike",
+"date": "2026-05-31",
+"venue": "H",
+"opp": "Chicago Empire South 2017 Gold",
+"comp": "YSSL Spring League",
+"round": "Match 7",
+"gf": 10,
+"ga": 1,
+"goals": 2,
+"assists": 2,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=qNOvRSTDXiA"
+},
+{
+"season": "Spring 2026",
+"team": "U9 Academy Strike",
+"date": "2026-05-16",
+"venue": "N",
+"opp": "Chica Celtic SC 2017 Green",
+"comp": "Puma Generation Cup",
+"round": "Match 3",
+"gf": 5,
+"ga": 3,
+"goals": 0,
+"assists": 1,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=2zUH8DTWpBk"
+},
+{
+"season": "Spring 2026",
+"team": "U9 Academy Strike",
+"date": "2026-05-16",
+"venue": "N",
+"opp": "Lake Forest SC",
+"comp": "Puma Generation Cup",
+"round": "Match 2",
+"gf": 3,
+"ga": 4,
+"goals": 0,
+"assists": 1,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=-F_4ROayF8M"
+},
+{
+"season": "Spring 2026",
+"team": "U9 Academy Strike",
+"date": "2026-05-15",
+"venue": "N",
+"opp": "Chicago Empire 2017 Gold",
+"comp": "Puma Generation Cup",
+"round": "Match 1",
+"gf": 3,
+"ga": 0,
+"goals": 3,
+"assists": 0,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=RgLujHrZaoo"
+},
+{
+"season": "Spring 2026",
+"team": "U9 Academy Strike",
+"date": "2026-05-10",
+"venue": "H",
+"opp": "Galaxy 2017 Select Blue",
+"comp": "YSSL Spring League",
+"round": "Match 6",
+"gf": 3,
+"ga": 4,
+"goals": 2,
+"assists": 1,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=FnkMzjUcimU"
+},
+{
+"season": "Spring 2026",
+"team": "U9 Academy Strike",
+"date": "2026-05-03",
+"venue": "A",
+"opp": "Spiders FC 2017",
+"comp": "YSSL Spring League",
+"round": "Match 5",
+"gf": 4,
+"ga": 6,
+"goals": 3,
+"assists": 0,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=ZvBgfaAryIs"
+},
+{
+"season": "Spring 2026",
+"team": "U9 Academy Strike",
+"date": "2026-04-26",
+"venue": "H",
+"opp": "UESC - BSC Raiders 2017 Black",
+"comp": "YSSL Spring League",
+"round": "Match 4",
+"gf": 8,
+"ga": 4,
+"goals": 4,
+"assists": 2,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=Y9TdO3gGPTQ"
+},
+{
+"season": "Spring 2026",
+"team": "U9 Academy Strike",
+"date": "2026-04-19",
+"venue": "A",
+"opp": "UESC-Plainfield 2017 Premier",
+"comp": "YSSL Spring League",
+"round": "Match 3",
+"gf": 1,
+"ga": 5,
+"goals": 1,
+"assists": 0,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=NGOiNfUaw_s"
+},
+{
+"season": "Spring 2026",
+"team": "U9 Academy Strike",
+"date": "2026-04-12",
+"venue": "H",
+"opp": "Rush Oswego 2017 Premier",
+"comp": "YSSL Spring League",
+"round": "Match 2",
+"gf": 3,
+"ga": 3,
+"goals": 2,
+"assists": 0,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=0ByQbUAcVaQ"
+},
+{
+"season": "Spring 2026",
+"team": "U9 Academy Strike",
+"date": "2026-04-11",
+"venue": "A",
+"opp": "West Chicago FC 2018 Blue",
+"comp": "YSSL Spring League",
+"round": "Match 1",
+"gf": 3,
+"ga": 7,
+"goals": 2,
+"assists": 0,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=DvvawhFVjLk"
+},
+{
+"season": "Fall 2026",
+"team": "U10 Academy Aero",
+"date": "2026-11-07",
+"venue": "H",
+"opp": "NAFC Kraken",
+"comp": "YSSL Fall League",
+"round": "",
+"gf": 9,
+"ga": 3,
+"goals": 2,
+"assists": 3,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=iYTh6CoC1Dc"
+},
+{
+"season": "Fall 2026",
+"team": "U10 Academy Aero",
+"date": "2026-11-01",
+"venue": "N",
+"opp": "Team Chicago 16/17 Swoosh",
+"comp": "YSSL Fall League",
+"round": "",
+"gf": 5,
+"ga": 5,
+"goals": 2,
+"assists": 0,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=KknUQNi7b2c"
+},
+{
+"season": "Fall 2026",
+"team": "U10 Academy Swoosh",
+"date": "2026-10-31",
+"venue": "H",
+"opp": "TCSA Cobras",
+"comp": "YSSL Fall League",
+"round": "",
+"gf": 5,
+"ga": 1,
+"goals": 3,
+"assists": 0,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=_TLa6dDqZIg"
+},
+{
+"season": "Fall 2026",
+"team": "U10 Academy Swoosh",
+"date": "2026-10-25",
+"venue": "A",
+"opp": "Kaneland United 2016/17",
+"comp": "YSSL Fall League",
+"round": "",
+"gf": 5,
+"ga": 0,
+"goals": 3,
+"assists": 2,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=EfROCu9hc7o"
+},
+{
+"season": "Fall 2026",
+"team": "U10 Academy Aero",
+"date": "2026-10-17",
+"venue": "H",
+"opp": "Kaneland United",
+"comp": "YSSL Fall League",
+"round": "",
+"gf": 10,
+"ga": 2,
+"goals": 5,
+"assists": 2,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=SpBreD2eXUU"
+},
+{
+"season": "Fall 2026",
+"team": "U10 Academy Aero",
+"date": "2026-10-04",
+"venue": "A",
+"opp": "DKCU Academy 2016/17 Select",
+"comp": "YSSL Fall League",
+"round": "",
+"gf": 6,
+"ga": 6,
+"goals": 2,
+"assists": 0,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=D-pX6q3K2_8"
+},
+{
+"season": "Fall 2026",
+"team": "U10 Academy Aero",
+"date": "2026-10-03",
+"venue": "H",
+"opp": "TCSA 16/17 Cobras",
+"comp": "YSSL Fall League",
+"round": "",
+"gf": 9,
+"ga": 3,
+"goals": 4,
+"assists": 3,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=LJ8x1wCEj_4"
+},
+{
+"season": "Fall 2026",
+"team": "U10 Academy Aero",
+"date": "2026-09-27",
+"venue": "A",
+"opp": "Kaneland United 2016/17",
+"comp": "YSSL Fall League",
+"round": "",
+"gf": 6,
+"ga": 3,
+"goals": 5,
+"assists": 1,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=2Y1GvabGBks"
+},
+{
+"season": "Fall 2026",
+"team": "U10 Academy Aero",
+"date": "2026-09-26",
+"venue": "H",
+"opp": "NAFC Kraken",
+"comp": "YSSL Fall League",
+"round": "",
+"gf": 18,
+"ga": 3,
+"goals": 0,
+"assists": 7,
+"format": "7v7"
+},
+{
+"season": "Fall 2026",
+"team": "U10 Academy Aero",
+"date": "2026-09-13",
+"venue": "N",
+"opp": "Team Chicago Swoosh",
+"comp": "YSSL Fall League",
+"round": "",
+"gf": 10,
+"ga": 10,
+"goals": 0,
+"assists": 0,
+"format": "7v7",
+"full": "https://www.youtube.com/watch?v=wr30F56hp8g"
+},
+{
+"season": "Fall 2026",
+"team": "U10 Academy Strike",
+"date": "2026-11-01",
+"venue": "H",
+"opp": "Rush South 16/17 Premier 1",
+"comp": "YSSL Fall League",
+"round": "",
+"gf": 4,
+"ga": 6,
+"goals": 1,
+"assists": 2,
+"format": "7v7"
+},
+{
+"season": "Fall 2026",
+"team": "U10 Academy Strike",
+"date": "2026-08-30",
+"venue": "N",
+"opp": "Sockers FC U10 Blue",
+"comp": "Schaumburg Soccerfest",
+"round": "",
+"gf": 2,
+"ga": 4,
+"goals": 0,
+"assists": 1,
+"format": "7v7"
+}
+],
+"upcoming": []
+}
+</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const parse=d=>{const[y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd)};
+const mon=d=>parse(d).toLocaleDateString('en-US',{month:'short'});
+const day=d=>parse(d).getDate();
+const res=m=>m.gf>m.ga?'W':m.gf<m.ga?'L':'D';
+const okUrl=u=>typeof u==='string'&&u.startsWith('https://');
+const ALL='__all';
+const seasonKey=s=>{const[t,y]=s.split(' ');return +y*10+({Winter:0,Spring:1,Summer:2,Fall:3}[t]??0)};
+const seasons=[...new Set(D.matches.concat(D.upcoming).map(m=>m.season))].sort((a,b)=>seasonKey(a)-seasonKey(b));
+const teams=D.teams&&D.teams.length?D.teams:[...new Set(D.matches.map(m=>m.team))];
+let season=ALL,team=ALL,filter='all',open=null;
+$('seasonSel').innerHTML=`<option value="${ALL}">All seasons</option>`+seasons.slice().reverse().map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+function drawChips(){
+  $('teams').innerHTML=[[ALL,'All teams'],...teams.map(t=>[t,t])].map(([v,l])=>`<button class="chip" data-t="${esc(v)}" aria-pressed="${v===team}">${esc(l)}</button>`).join('');
+}
+const inScope=(m,useTeam=true)=>(season===ALL||m.season===season)&&(!useTeam||team===ALL||m.team===team);
+function totals(M){
+  const apps=M.length,goals=M.reduce((t,m)=>t+m.goals,0),ast=M.reduce((t,m)=>t+m.assists,0),tg=M.reduce((t,m)=>t+m.gf,0);
+  const w=M.filter(m=>res(m)==='W').length,d=M.filter(m=>res(m)==='D').length;
+  return{apps,goals,ast,tg,w,d,l:apps-w-d,scoredIn:M.filter(m=>m.goals>0).length,hat:M.filter(m=>m.goals>=3).length,best:Math.max(0,...M.map(m=>m.goals))};
+}
+function render(){
+  drawChips();
+  const M=D.matches.filter(m=>inScope(m)).sort((a,b)=>a.date.localeCompare(b.date));
+  const T=totals(M);
+  const sLabel=season===ALL?'All seasons':season,tLabel=team===ALL?'All teams':team;
+  $('heroSub').textContent=`#${D.player.number} · ${tLabel} · ${sLabel}`;
+  $('statsTitle').textContent=season===ALL&&team===ALL?'Overall stats':`Stats · ${tLabel} · ${sLabel}`;
+  $('headline').innerHTML=[[T.apps,'Matches'],[T.goals,'Goals'],[T.ast,'Assists']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+  const stats=[[T.goals+T.ast,'Goal involvements'],[T.apps?(T.goals/T.apps).toFixed(2):'0','Goals per match'],[T.hat,'Hat-tricks (3+ goals)'],[T.best,'Most goals in a match'],
+    [`${T.scoredIn}/${T.apps}`,'Matches he scored in'],[T.tg?Math.round(T.goals/T.tg*100)+'%':'–','Share of team goals'],[T.apps?Math.round(T.w/T.apps*100)+'%':'–','Win rate'],[`${T.w}-${T.d}-${T.l}`,'Record (W-D-L)']];
+  $('stats').innerHTML=stats.map(([v,l])=>`<div class="st"><b class="num">${esc(v)}</b><span>${l}</span></div>`).join('');
+
+  const byTeam=team===ALL;
+  $('byTitle').textContent=byTeam?`By team · ${sLabel}`:`${tLabel} by season`;
+  const keys=byTeam?teams:seasons;
+  const rows=keys.map(k=>{const R=D.matches.filter(m=>byTeam?(inScope(m,false)&&m.team===k):(m.team===team&&m.season===k));return[k,totals(R)]}).filter(([,t])=>t.apps);
+  const head=`<thead><tr><th>${byTeam?'Team':'Season'}</th><th>MP</th><th>G</th><th>A</th><th>G/MP</th><th>W%</th></tr></thead>`;
+  const row=(k,t,btn)=>`<tr><td>${btn?`<button data-t="${esc(k)}">${esc(k)}</button>`:esc(k)}</td><td>${t.apps}</td><td>${t.goals}</td><td>${t.ast}</td><td>${(t.goals/t.apps).toFixed(2)}</td><td>${Math.round(t.w/t.apps*100)}%</td></tr>`;
+  $('byTeam').innerHTML=rows.length?head+'<tbody>'+rows.map(([k,t])=>row(k,t,byTeam)).join('')+'</tbody>'+(rows.length>1?'<tfoot>'+row('Total',T,false)+'</tfoot>':''):'<tbody><tr><td class="muted">No matches yet</td></tr></tbody>';
+
+  $('byFormat').textContent=['7v7','9v9'].map(f=>{const t=totals(M.filter(m=>m.format===f));return t.apps?`${f}: ${t.apps} matches, ${t.goals} goals, ${t.ast} assists (${(t.goals/t.apps).toFixed(2)} per match)`:''}).filter(Boolean).join('  ·  ');
+  const last=M.slice(-5);
+  $('form').innerHTML=last.length?last.map(m=>`<div class="pill ${res(m)}" title="${esc(m.opp)} ${m.gf}-${m.ga}">${res(m)}</div>`).join(''):'<span class="muted">No matches yet</span>';
+  $('formNote').textContent=last.length?`Last ${last.length} matches, oldest first`:'';
+
+  const max=Math.max(1,...M.map(m=>m.goals+m.assists));
+  $('chart').innerHTML=M.map(m=>`<div class="col" title="${esc(m.opp)}: ${m.goals} G, ${m.assists} A"><div class="seg g" style="height:${m.goals/max*100}%"></div><div class="seg a" style="height:${m.assists/max*100}%"></div></div>`).join('');
+  const every=Math.max(1,Math.ceil(M.length/(innerWidth<520?5:9)));
+  $('xl').innerHTML=M.map((m,i)=>`<span>${i%every===0?day(m.date)+' '+mon(m.date):''}</span>`).join('');
+
+  let L=[...M].reverse();
+  if(filter==='scored')L=L.filter(m=>m.goals);
+  if(filter==='W')L=L.filter(m=>res(m)==='W');
+  if(filter==='7v7'||filter==='9v9')L=L.filter(m=>m.format===filter);
+  $('matches').innerHTML=L.length?L.map(m=>{const id=m.date+'|'+m.opp+'|'+m.team,r=res(m),isOpen=open===id;
+    const tags=[m.goals?`<span>${m.goals} G</span>`:'',m.assists?`<span>${m.assists} A</span>`:''].join('');
+    const where=m.venue==='H'?'Home':m.venue==='A'?'Away':'Neutral ground';
+    return `<div class="match"><button class="mrow" data-id="${esc(id)}" aria-expanded="${isOpen}">
+      <div class="date"><b>${day(m.date)}</b>${mon(m.date)}</div>
+      <div class="opp">${m.venue==='A'?'at':'vs'} ${esc(m.opp)}${m.goals>=3?'<span class="potm">Hat-trick</span>':''}<small>${esc(m.team)} · ${esc(m.comp)}${m.format?' · '+esc(m.format):''}</small>${tags?`<div class="mine">${tags}</div>`:''}</div>
+      <div class="sc ${r}">${m.gf}–${m.ga}</div></button>
+      ${isOpen?`<div class="det">
+        <div><b>${r==='W'?'Won':r==='L'?'Lost':'Drew'} ${m.gf}–${m.ga}</b> · ${where}${m.format?' · '+esc(m.format):''}${m.round?' · '+esc(m.round):''}</div>
+        <div style="margin-top:4px">Advik: ${plural(m.goals,'goal')}, ${plural(m.assists,'assist')}${m.gf?` · ${Math.round(m.goals/m.gf*100)}% of the team's goals`:''}</div>
+        <div class="muted" style="margin-top:4px">${esc(m.season)}</div>
+        ${okUrl(m.reel)||okUrl(m.full)?`<div class="links">${okUrl(m.reel)?`<a class="hl" href="${esc(m.reel)}" target="_blank" rel="noopener">Watch highlight</a>`:''}${okUrl(m.full)?`<a href="${esc(m.full)}" target="_blank" rel="noopener">Full match</a>`:''}</div>`:''}
+      </div>`:''}</div>`}).join(''):'<p class="muted" style="padding:12px 4px">No matches for this filter.</p>';
+
+  const U=D.upcoming.filter(m=>inScope(m)).sort((a,b)=>a.date.localeCompare(b.date));
+  $('upSec').hidden=!D.upcoming.length;
+  $('upcoming').innerHTML=U.length?U.map(m=>`<div class="match"><div class="mrow" style="cursor:default"><div class="date"><b>${day(m.date)}</b>${mon(m.date)}</div><div class="opp">vs ${esc(m.opp)}<small>${esc(m.team)} · ${esc(m.comp)}</small></div><div></div></div></div>`).join(''):'<p class="muted" style="padding:12px 4px">No matches scheduled.</p>';
+}
+const setTeam=t=>{team=t;open=null;render()};
+$('teams').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setTeam(b.dataset.t)});
+$('byTeam').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b){setTeam(b.dataset.t);$('teams').scrollIntoView({block:'nearest'})}});
+$('seasonSel').addEventListener('change',e=>{season=e.target.value;open=null;render()});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;
+  for(const x of $('filters').children)x.setAttribute('aria-pressed',x===b);render()});
+$('matches').addEventListener('click',e=>{const b=e.target.closest('.mrow');if(!b)return;const id=b.dataset.id;open=open===id?null:id;render()});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,150)});
+render();
+}
+</script>
+</body>
+</html>
