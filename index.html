@@ -14,20 +14,20 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: proud, sporty, live-score app — opened from an Instagram bio link, so phone first.
    IDEA: a navy-and-gold club crest and stadium scoreboard + player card, like a match-centre app.
    PICTURE: the player card with the Advik FC crest and the headline numbers for the chosen team/season.
-   COLOUR and TYPE: navy dominant, white ink, gold accent; Barlow Condensed numerals, Inter body.
+   COLOUR and TYPE: navy dominant, white ink, gold accent; Poppins numerals, Inter body.
    LAYOUT: one column up to 760px: card, sticky team chips, stats, by-team table, form, chart, matches, upcoming. */
 :root{color-scheme:light dark;--bg:light-dark(#f2f4f8,#070d19);--card:light-dark(#ffffff,#111c30);--ink:light-dark(#0b1628,#eef2f8);--mute:light-dark(#596377,#97a3bb);--line:light-dark(#dde2ec,#22304a);--pitch:#0b1f3a;--pitch2:#071428;--gbar:light-dark(#0b1f3a,#7d9be0);--lime:#d4af37;--win:#1f9d55;--draw:#8a8f8c;--loss:#d6453d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 .wrap{max-width:760px;margin:0 auto;padding:0 14px calc(48px + env(safe-area-inset-bottom))}
-.num{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-variant-numeric:tabular-nums}
-h2{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:28px 0 12px}
+.num{font-family:Poppins,"Arial Black",sans-serif;font-weight:800;font-variant-numeric:tabular-nums}
+h2{font:800 20px/1.15 Poppins,"Arial Black",sans-serif;margin:28px 0 12px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .muted{color:var(--mute);font-size:14px}
 button,select{font:inherit;font-size:16px}
@@ -38,19 +38,20 @@ button,select{font:inherit;font-size:16px}
 <body>
 
 <style>
-.hero{background:radial-gradient(120% 90% at 85% 10%,#1d3d70 0,var(--pitch) 45%,var(--pitch2) 100%);color:#fff;position:relative;overflow:hidden}
+.hero{background:radial-gradient(90% 80% at 90% 0%,#1d3d70 0,#0b1f3a 45%,#010f39 100%);color:#fff;position:relative;overflow:hidden}
 .hero svg.lines{position:absolute;inset:0;width:100%;height:100%;opacity:.15}
-.hin{position:relative;max-width:760px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 14px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.hin{position:relative;max-width:760px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center}
 .tag{display:inline-block;background:var(--lime);color:#0b1f3a;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px}
-.hin h1{font:800 clamp(44px,12vw,76px)/.95 "Barlow Condensed",sans-serif;margin:10px 0 4px}
+.hin h1{font:800 clamp(44px,12vw,76px)/.95 Poppins,"Arial Black",sans-serif;margin:10px 0 4px}
 .sub{opacity:.9;font-size:15px}
-.crest{width:clamp(96px,26vw,170px);height:auto;filter:drop-shadow(0 12px 22px rgba(0,0,0,.35))}
+.logo{order:-1;width:clamp(120px,34vw,220px);height:auto;mix-blend-mode:lighten}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .season{margin-top:12px}
 .season select{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:8px 12px;min-height:44px;max-width:100%}
 .season select option{color:#000}
 .headline{position:relative;max-width:760px;margin:0 auto;padding:0 14px 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .headline div{background:rgba(0,0,0,.22);border-radius:14px;padding:10px 12px}
-.headline b{display:block;font:800 clamp(34px,10vw,52px)/1 "Barlow Condensed",sans-serif}
+.headline b{display:block;font:800 clamp(28px,8vw,44px)/1 Poppins,"Arial Black",sans-serif}
 .headline span{font-size:13px;opacity:.88}
 </style>
 <header class="hero">
@@ -58,11 +59,11 @@ button,select{font:inherit;font-size:16px}
   <div class="hin">
     <div>
       <span class="tag" id="posTag">Team Chicago</span>
-      <h1>Advik</h1>
+      <h1 class="vh">Advik FC</h1>
       <div class="sub" id="heroSub">Match centre</div>
       <div class="season"><label for="seasonSel" class="sub" style="display:block;margin-bottom:4px">Season</label><select id="seasonSel"></select></div>
     </div>
-    <svg class="crest" viewBox="190 110 644 820" role="img" aria-label="Advik FC crest"><defs><linearGradient id="csh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16305a"/><stop offset="1" stop-color="#071428"/></linearGradient></defs><path d="M512 128 L812 218 L812 520 C812 700 690 820 512 904 C334 820 212 700 212 520 L212 218 Z" fill="url(#csh)" stroke="#d4af37" stroke-width="22" stroke-linejoin="round"/><path d="M512 168 L776 248 L776 300 L248 300 L248 248 Z" fill="#d4af37"/><text x="512" y="285" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="800" font-size="100" fill="#0b1f3a" letter-spacing="6">ADVIK</text><text x="512" y="660" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="800" font-size="340" fill="#fff" letter-spacing="10">FC</text><g fill="#d4af37"><polygon transform="translate(412,760) scale(1.1)" points="0,-22 6.5,-7 23,-7 10,3 15,19 0,9 -15,19 -10,3 -23,-7 -6.5,-7"/><polygon transform="translate(512,775) scale(1.3)" points="0,-22 6.5,-7 23,-7 10,3 15,19 0,9 -15,19 -10,3 -23,-7 -6.5,-7"/><polygon transform="translate(612,760) scale(1.1)" points="0,-22 6.5,-7 23,-7 10,3 15,19 0,9 -15,19 -10,3 -23,-7 -6.5,-7"/></g></svg>
+    <img class="logo" src="logo.png" alt="Advik FC logo" width="897" height="1127">
   </div>
   <div class="headline" id="headline"></div>
 </header>
@@ -109,7 +110,7 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 
 <style>
 .form{display:flex;gap:8px;flex-wrap:wrap}
-.pill{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;font:800 20px "Barlow Condensed",sans-serif}
+.pill{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;font:800 17px Poppins,"Arial Black",sans-serif}
 .W{background:var(--win)}.D{background:var(--draw)}.L{background:var(--loss)}
 </style>
 <h2>Recent form</h2>
@@ -132,12 +133,12 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 .match:first-child{border-top:0}
 .mrow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;background:none;border:0;color:inherit;text-align:left;padding:12px 2px;min-height:64px;cursor:pointer}
 .date{font-size:13px;color:var(--mute);line-height:1.2;text-align:center}
-.date b{display:block;font:800 24px/1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.date b{display:block;font:800 20px/1 Poppins,"Arial Black",sans-serif;color:var(--ink)}
 .opp{font-weight:600;line-height:1.3}
 .opp small{display:block;font-weight:400;color:var(--mute);font-size:13px}
 .mine{display:flex;gap:4px;font-size:12px;font-weight:700;margin-top:4px}
 .mine span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0 6px}
-.sc{font:800 24px "Barlow Condensed",sans-serif;padding:2px 10px;border-radius:8px;color:#fff;white-space:nowrap}
+.sc{font:800 19px Poppins,"Arial Black",sans-serif;padding:2px 10px;border-radius:8px;color:#fff;white-space:nowrap}
 .det{padding:0 2px 14px 58px;font-size:15px}
 .det ul{margin:4px 0 8px;padding-left:18px}
 .det a{color:inherit;font-weight:700}
