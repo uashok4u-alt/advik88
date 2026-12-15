@@ -41,6 +41,7 @@ button,select{font:inherit;font-size:16px}
 .hero{background:radial-gradient(90% 80% at 90% 0%,#1d3d70 0,#0b1f3a 45%,#010f39 100%);color:#fff;position:relative;overflow:hidden}
 .hero svg.lines{position:absolute;inset:0;width:100%;height:100%;opacity:.15}
 .hin{position:relative;max-width:760px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tag.pos{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(212,175,55,.6)}
 .tag{display:inline-block;background:var(--lime);color:#0b1f3a;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px}
 .hin h1{font:800 clamp(44px,12vw,76px)/.95 Poppins,"Arial Black",sans-serif;margin:10px 0 4px}
 .sub{opacity:.9;font-size:15px}
@@ -58,7 +59,7 @@ button,select{font:inherit;font-size:16px}
   <svg class="lines" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.5"><rect x="5" y="5" width="390" height="190"/><line x1="200" y1="5" x2="200" y2="195"/><circle cx="200" cy="100" r="34"/><rect x="5" y="50" width="56" height="100"/><rect x="339" y="50" width="56" height="100"/></g></svg>
   <div class="hin">
     <div>
-      <span class="tag" id="posTag">Team Chicago</span>
+      <div class="tags"><span class="tag">Team Chicago</span><span class="tag pos">CAM · Attacking midfielder</span></div>
       <h1 class="vh">Advik FC</h1>
       <div class="sub" id="heroSub">Match centre</div>
       <div class="season"><label for="seasonSel" class="sub" style="display:block;margin-bottom:4px">Season</label><select id="seasonSel"></select></div>
