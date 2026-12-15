@@ -33,6 +33,27 @@ h2{font:800 20px/1.15 Poppins,"Arial Black",sans-serif;margin:28px 0 12px}
 button,select{font:inherit;font-size:16px}
 :focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.latest{display:none}
+@media(min-width:1000px){
+ header.hero .hin,header.hero .headline,nav.chips .in,main.wrap{max-width:1180px}
+ header.hero .hin{grid-template-columns:auto minmax(0,1fr) minmax(300px,380px);gap:32px;padding-top:32px}
+ .latest{display:block;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:18px 20px}
+ .latest .lab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);font-weight:700}
+ .latest .opp{font:800 20px/1.2 Poppins,"Arial Black",sans-serif;margin:8px 0 2px}
+ .latest .meta{font-size:13px;opacity:.75}
+ .latest .row{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:10px}
+ .latest .score{font:900 34px/1 Poppins,"Arial Black",sans-serif}
+ .latest .mine{font-size:14px;font-weight:700;color:var(--lime)}
+ .latest .frm{display:flex;gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);align-items:center}
+ .latest .frm i{font-style:normal;font-size:12px;opacity:.7;margin-right:4px}
+ .latest .frm span{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font:800 13px Poppins,sans-serif;color:#fff}
+ header.hero .headline b{font-size:48px}
+ main.wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 40px;align-items:start}
+ main.wrap>.foot{grid-column:1/-1}
+ main.wrap .colL .st b{font-size:clamp(20px,1.9vw,28px);white-space:nowrap}
+ .colR{position:sticky;top:72px;max-height:calc(100vh - 84px);overflow:auto;padding-right:6px;scrollbar-width:thin}
+}
 </style>
 </head>
 <body>
@@ -66,6 +87,7 @@ button,select{font:inherit;font-size:16px}
       <div class="season"><select id="seasonSel" aria-label="Season"></select></div>
     </div>
     <img class="logo" src="logo.png" alt="Advik FC logo" width="897" height="1127">
+    <aside class="latest" id="latest" aria-label="Latest match"></aside>
   </div>
   <div class="headline" id="headline"></div>
 </header>
@@ -82,6 +104,7 @@ button,select{font:inherit;font-size:16px}
 <nav class="chips" aria-label="Team"><div class="in" id="teams"></div></nav>
 
 <main class="wrap">
+<div class="colL">
 
 <style>
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -130,6 +153,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 <div class="panel"><div class="chart" id="chart" role="img" aria-label="Goals and assists per match"></div><div class="xl" id="xl"></div>
 <div class="legend"><span><i class="g"></i>Goals</span><span><i class="a"></i>Assists</span></div></div>
 
+</div>
+<div class="colR">
 <style>
 .match{border-top:1px solid var(--line)}
 .match:first-child{border-top:0}
@@ -165,7 +190,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 
 <section id="upSec" hidden><h2>Coming up</h2>
 <div class="panel" style="padding:2px 12px" id="upcoming"></div></section>
-<p class="muted" style="margin-top:28px">Stats kept by family. Follow on Instagram for highlights.</p>
+</div>
+<p class="muted foot" style="margin-top:28px">Stats kept by family. Follow on Instagram for highlights.</p>
 </main>
 
 <script id="data" type="application/json">
@@ -1030,6 +1056,9 @@ function render(){
   $('byTeam').innerHTML=rows.length?head+'<tbody>'+rows.map(([k,t])=>row(k,t,byTeam)).join('')+'</tbody>'+(rows.length>1?'<tfoot>'+row('Total',T,false)+'</tfoot>':''):'<tbody><tr><td class="muted">No matches yet</td></tr></tbody>';
 
   $('byFormat').textContent=['7v7','9v9'].map(f=>{const t=totals(M.filter(m=>m.format===f));return t.apps?`${f}: ${t.apps} matches, ${t.goals} goals, ${t.ast} assists (${(t.goals/t.apps).toFixed(2)} per match)`:''}).filter(Boolean).join('  ·  ');
+
+  const lm=M[M.length-1];
+  $('latest').innerHTML=lm?`<div class="lab">Latest match</div><div class="opp">${lm.venue==='A'?'at':'vs'} ${esc(lm.opp)}</div><div class="meta">${day(lm.date)} ${mon(lm.date)} · ${esc(lm.team)} · ${esc(lm.comp)}</div><div class="row"><div class="score">${lm.gf}–${lm.ga} <span class="pill ${res(lm)}" style="display:inline-grid;width:30px;height:30px;font-size:15px;vertical-align:6px">${res(lm)}</span></div><div class="mine">${lm.goals} G · ${lm.assists} A</div></div><div class="frm"><i>Form</i>${M.slice(-5).map(m=>`<span class="${res(m)}">${res(m)}</span>`).join('')}</div>`:'';
   const last=M.slice(-5);
   $('form').innerHTML=last.length?last.map(m=>`<div class="pill ${res(m)}" title="${esc(m.opp)} ${m.gf}-${m.ga}">${res(m)}</div>`).join(''):'<span class="muted">No matches yet</span>';
   $('formNote').textContent=last.length?`Last ${last.length} matches, oldest first`:'';
