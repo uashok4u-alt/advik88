@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Advik FC · Match Centre</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0f5c3a">
+<meta name="theme-color" content="#0b1f3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -17,11 +17,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: proud, sporty, live-score app — opened from an Instagram bio link, so phone first.
-   IDEA: a stadium scoreboard + player card, like a match-centre app.
+   IDEA: a navy-and-gold club crest and stadium scoreboard + player card, like a match-centre app.
    PICTURE: the player card with the Advik FC crest and the headline numbers for the chosen team/season.
-   COLOUR and TYPE: pitch green dominant, white ink, lime accent; Barlow Condensed numerals, Inter body.
+   COLOUR and TYPE: navy dominant, white ink, gold accent; Barlow Condensed numerals, Inter body.
    LAYOUT: one column up to 760px: card, sticky team chips, stats, by-team table, form, chart, matches, upcoming. */
-:root{color-scheme:light dark;--bg:light-dark(#eef3ef,#0b1410);--card:light-dark(#ffffff,#13201a);--ink:light-dark(#0e1a14,#eef5f0);--mute:light-dark(#5b6b62,#93a69b);--line:light-dark(#dbe5de,#22332a);--pitch:#0f5c3a;--pitch2:#0a4129;--gbar:light-dark(#0f5c3a,#2fb371);--lime:#c6f24e;--win:#1f9d55;--draw:#8a8f8c;--loss:#d6453d}
+:root{color-scheme:light dark;--bg:light-dark(#f2f4f8,#070d19);--card:light-dark(#ffffff,#111c30);--ink:light-dark(#0b1628,#eef2f8);--mute:light-dark(#596377,#97a3bb);--line:light-dark(#dde2ec,#22304a);--pitch:#0b1f3a;--pitch2:#071428;--gbar:light-dark(#0b1f3a,#7d9be0);--lime:#d4af37;--win:#1f9d55;--draw:#8a8f8c;--loss:#d6453d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
@@ -38,10 +38,10 @@ button,select{font:inherit;font-size:16px}
 <body>
 
 <style>
-.hero{background:radial-gradient(120% 90% at 85% 10%,#1b7a4f 0,var(--pitch) 45%,var(--pitch2) 100%);color:#fff;position:relative;overflow:hidden}
+.hero{background:radial-gradient(120% 90% at 85% 10%,#1d3d70 0,var(--pitch) 45%,var(--pitch2) 100%);color:#fff;position:relative;overflow:hidden}
 .hero svg.lines{position:absolute;inset:0;width:100%;height:100%;opacity:.15}
 .hin{position:relative;max-width:760px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 14px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
-.tag{display:inline-block;background:var(--lime);color:#0b2a1a;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px}
+.tag{display:inline-block;background:var(--lime);color:#0b1f3a;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px}
 .hin h1{font:800 clamp(44px,12vw,76px)/.95 "Barlow Condensed",sans-serif;margin:10px 0 4px}
 .sub{opacity:.9;font-size:15px}
 .crest{width:clamp(96px,26vw,170px);height:auto;filter:drop-shadow(0 12px 22px rgba(0,0,0,.35))}
@@ -62,7 +62,7 @@ button,select{font:inherit;font-size:16px}
       <div class="sub" id="heroSub">Match centre</div>
       <div class="season"><label for="seasonSel" class="sub" style="display:block;margin-bottom:4px">Season</label><select id="seasonSel"></select></div>
     </div>
-    <svg class="crest" viewBox="190 110 644 820" role="img" aria-label="Advik FC crest"><defs><linearGradient id="csh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14734a"/><stop offset="1" stop-color="#0a4129"/></linearGradient></defs><path d="M512 128 L812 218 L812 520 C812 700 690 820 512 904 C334 820 212 700 212 520 L212 218 Z" fill="url(#csh)" stroke="#c6f24e" stroke-width="22" stroke-linejoin="round"/><path d="M512 168 L776 248 L776 300 L248 300 L248 248 Z" fill="#c6f24e"/><text x="512" y="285" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="800" font-size="100" fill="#0b2a1a" letter-spacing="6">ADVIK</text><text x="512" y="660" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="800" font-size="340" fill="#fff" letter-spacing="10">FC</text><g fill="#c6f24e"><polygon transform="translate(412,760) scale(1.1)" points="0,-22 6.5,-7 23,-7 10,3 15,19 0,9 -15,19 -10,3 -23,-7 -6.5,-7"/><polygon transform="translate(512,775) scale(1.3)" points="0,-22 6.5,-7 23,-7 10,3 15,19 0,9 -15,19 -10,3 -23,-7 -6.5,-7"/><polygon transform="translate(612,760) scale(1.1)" points="0,-22 6.5,-7 23,-7 10,3 15,19 0,9 -15,19 -10,3 -23,-7 -6.5,-7"/></g></svg>
+    <svg class="crest" viewBox="190 110 644 820" role="img" aria-label="Advik FC crest"><defs><linearGradient id="csh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16305a"/><stop offset="1" stop-color="#071428"/></linearGradient></defs><path d="M512 128 L812 218 L812 520 C812 700 690 820 512 904 C334 820 212 700 212 520 L212 218 Z" fill="url(#csh)" stroke="#d4af37" stroke-width="22" stroke-linejoin="round"/><path d="M512 168 L776 248 L776 300 L248 300 L248 248 Z" fill="#d4af37"/><text x="512" y="285" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="800" font-size="100" fill="#0b1f3a" letter-spacing="6">ADVIK</text><text x="512" y="660" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="800" font-size="340" fill="#fff" letter-spacing="10">FC</text><g fill="#d4af37"><polygon transform="translate(412,760) scale(1.1)" points="0,-22 6.5,-7 23,-7 10,3 15,19 0,9 -15,19 -10,3 -23,-7 -6.5,-7"/><polygon transform="translate(512,775) scale(1.3)" points="0,-22 6.5,-7 23,-7 10,3 15,19 0,9 -15,19 -10,3 -23,-7 -6.5,-7"/><polygon transform="translate(612,760) scale(1.1)" points="0,-22 6.5,-7 23,-7 10,3 15,19 0,9 -15,19 -10,3 -23,-7 -6.5,-7"/></g></svg>
   </div>
   <div class="headline" id="headline"></div>
 </header>
@@ -73,6 +73,8 @@ button,select{font:inherit;font-size:16px}
 .chips .in::-webkit-scrollbar{display:none}
 .chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--pitch);color:#fff;border-color:var(--pitch)}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--lime);color:#0b1f3a;border-color:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--lime);color:#0b1f3a;border-color:var(--lime)}}
 </style>
 <nav class="chips" aria-label="Team"><div class="in" id="teams"></div></nav>
 
@@ -142,7 +144,7 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);text-decoration:none}
 .links a.hl{background:var(--pitch);color:#fff;border-color:var(--pitch)}
-.potm{display:inline-block;background:var(--lime);color:#0b2a1a;border-radius:6px;font-size:12px;font-weight:700;padding:0 6px;margin-left:6px;vertical-align:2px}
+.potm{display:inline-block;background:var(--lime);color:#0b1f3a;border-radius:6px;font-size:12px;font-weight:700;padding:0 6px;margin-left:6px;vertical-align:2px}
 .filters{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
 .filters button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
