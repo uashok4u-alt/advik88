@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Advik FC · Match Centre</title>
+<meta name="description" content="Advik FC match centre: 105 goals and 37 assists in 50 matches. CAM, Team Chicago. Every match, stat and full-match video.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://advikfc.com/">
+<meta property="og:title" content="Advik FC · Match Centre">
+<meta property="og:description" content="105 goals · 37 assists · 50 matches. CAM, Team Chicago. Every match, stat and full-match video.">
+<meta property="og:image" content="https://advikfc.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://advikfc.com/og.png">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1f3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -198,7 +208,7 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 <section id="upSec" hidden><h2>Coming up</h2>
 <div class="panel" style="padding:2px 12px" id="upcoming"></div></section>
 </div>
-<p class="muted foot" style="margin-top:28px">Stats kept by family. Goals and skills on <a href="https://www.instagram.com/advik_a_26/" target="_blank" rel="noopener">Instagram</a> and <a href="https://www.youtube.com/@advikontheball" target="_blank" rel="noopener">YouTube</a>.</p>
+<p class="muted foot" style="margin-top:28px"><span id="upd"></span> Stats kept by family. Goals and skills on <a href="https://www.instagram.com/advik_a_26/" target="_blank" rel="noopener">Instagram</a> and <a href="https://www.youtube.com/@advikontheball" target="_blank" rel="noopener">YouTube</a>.</p>
 </main>
 
 <script id="data" type="application/json">
@@ -1013,7 +1023,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "shirt": 88
 }
 ],
-"upcoming": []
+"upcoming": [],
+"updated": "2026-12-14"
 }
 </script>
 <script>
@@ -1105,8 +1116,10 @@ $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(
   for(const x of $('filters').children)x.setAttribute('aria-pressed',x===b);render()});
 $('matches').addEventListener('click',e=>{const b=e.target.closest('.mrow');if(!b)return;const id=b.dataset.id;open=open===id?null:id;render()});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,150)});
+if(D.updated){const u=parse(D.updated);$('upd').textContent='Updated '+u.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+' ·';}
 render();
 }
 </script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "519bb7e52be84c20af203741980099a5"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
