@@ -39,15 +39,15 @@ button,select{font:inherit;font-size:16px}
 
 <style>
 .hero{background:radial-gradient(90% 80% at 90% 0%,#1d3d70 0,#0b1f3a 45%,#010f39 100%);color:#fff;position:relative;overflow:hidden}
-.hero svg.lines{position:absolute;inset:0;width:100%;height:100%;opacity:.15}
+.hero svg.lines{position:absolute;inset:0;width:100%;height:100%;opacity:.06}
 .hin{position:relative;max-width:760px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center}
-.tags{display:flex;flex-wrap:wrap;gap:6px}.tag.pos{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(212,175,55,.6)}
+.pos{display:flex;align-items:center;gap:10px;margin:10px 0 6px}.pos b{font:900 clamp(30px,9vw,44px)/1 Poppins,"Arial Black",sans-serif;color:var(--lime);letter-spacing:.5px}.pos span{font-size:13px;line-height:1.15;opacity:.85;border-left:2px solid rgba(212,175,55,.6);padding-left:10px}
 .tag{display:inline-block;background:var(--lime);color:#0b1f3a;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px}
 .hin h1{font:800 clamp(44px,12vw,76px)/.95 Poppins,"Arial Black",sans-serif;margin:10px 0 4px}
-.sub{opacity:.9;font-size:15px}
+.sub{opacity:.7;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .logo{order:-1;width:clamp(120px,34vw,220px);height:auto;mix-blend-mode:lighten}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.season{margin-top:12px}
+.season{margin-top:10px}
 .season select{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:8px 12px;min-height:44px;max-width:100%}
 .season select option{color:#000}
 .headline{position:relative;max-width:760px;margin:0 auto;padding:0 14px 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -59,10 +59,11 @@ button,select{font:inherit;font-size:16px}
   <svg class="lines" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.5"><rect x="5" y="5" width="390" height="190"/><line x1="200" y1="5" x2="200" y2="195"/><circle cx="200" cy="100" r="34"/><rect x="5" y="50" width="56" height="100"/><rect x="339" y="50" width="56" height="100"/></g></svg>
   <div class="hin">
     <div>
-      <div class="tags"><span class="tag">Team Chicago</span><span class="tag pos">CAM · Attacking midfielder</span></div>
+      <span class="tag">Team Chicago</span>
+      <div class="pos"><b>CAM</b><span>Attacking<br>midfielder</span></div>
       <h1 class="vh">Advik FC</h1>
-      <div class="sub" id="heroSub">Match centre</div>
-      <div class="season"><label for="seasonSel" class="sub" style="display:block;margin-bottom:4px">Season</label><select id="seasonSel"></select></div>
+      <div class="sub" id="heroSub">All teams · All seasons</div>
+      <div class="season"><select id="seasonSel" aria-label="Season"></select></div>
     </div>
     <img class="logo" src="logo.png" alt="Advik FC logo" width="897" height="1127">
   </div>
@@ -1013,7 +1014,7 @@ function render(){
   const M=D.matches.filter(m=>inScope(m)).sort((a,b)=>a.date.localeCompare(b.date));
   const T=totals(M);
   const sLabel=season===ALL?'All seasons':season,tLabel=team===ALL?'All teams':team;
-  $('heroSub').textContent=`Match centre · ${tLabel} · ${sLabel}`;
+  $('heroSub').textContent=`${tLabel} · ${sLabel}`;
   $('statsTitle').textContent=season===ALL&&team===ALL?'Overall stats':`Stats · ${tLabel} · ${sLabel}`;
   $('headline').innerHTML=[[T.apps,'Matches'],[T.goals,'Goals'],[T.ast,'Assists']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
   const stats=[[T.goals+T.ast,'Goal involvements'],[T.apps?(T.goals/T.apps).toFixed(2):'0','Goals per match'],[T.hat,'Hat-tricks (3+ goals)'],[T.best,'Most goals in a match'],
