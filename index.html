@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Advik #88 Match Centre</title>
+<title>Advik FC · Match Centre</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0f5c3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Advik 88">
+<meta name="apple-mobile-web-app-title" content="Advik FC">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -18,7 +18,7 @@
 <style>
 /* VOICE: proud, sporty, live-score app — opened from an Instagram bio link, so phone first.
    IDEA: a stadium scoreboard + player card, like a match-centre app.
-   PICTURE: the player card with a huge #88 and the headline numbers for the chosen team/season.
+   PICTURE: the player card with the Advik FC crest and the headline numbers for the chosen team/season.
    COLOUR and TYPE: pitch green dominant, white ink, lime accent; Barlow Condensed numerals, Inter body.
    LAYOUT: one column up to 760px: card, sticky team chips, stats, by-team table, form, chart, matches, upcoming. */
 :root{color-scheme:light dark;--bg:light-dark(#eef3ef,#0b1410);--card:light-dark(#ffffff,#13201a);--ink:light-dark(#0e1a14,#eef5f0);--mute:light-dark(#5b6b62,#93a69b);--line:light-dark(#dbe5de,#22332a);--pitch:#0f5c3a;--pitch2:#0a4129;--gbar:light-dark(#0f5c3a,#2fb371);--lime:#c6f24e;--win:#1f9d55;--draw:#8a8f8c;--loss:#d6453d}
@@ -44,7 +44,7 @@ button,select{font:inherit;font-size:16px}
 .tag{display:inline-block;background:var(--lime);color:#0b2a1a;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px}
 .hin h1{font:800 clamp(44px,12vw,76px)/.95 "Barlow Condensed",sans-serif;margin:10px 0 4px}
 .sub{opacity:.9;font-size:15px}
-.big88{font:800 clamp(100px,30vw,190px)/.8 "Barlow Condensed",sans-serif;color:transparent;-webkit-text-stroke:3px var(--lime)}
+.crest{width:clamp(96px,26vw,170px);height:auto;filter:drop-shadow(0 12px 22px rgba(0,0,0,.35))}
 .season{margin-top:12px}
 .season select{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:8px 12px;min-height:44px;max-width:100%}
 .season select option{color:#000}
@@ -62,7 +62,7 @@ button,select{font:inherit;font-size:16px}
       <div class="sub" id="heroSub">Match centre</div>
       <div class="season"><label for="seasonSel" class="sub" style="display:block;margin-bottom:4px">Season</label><select id="seasonSel"></select></div>
     </div>
-    <div class="big88" aria-label="Shirt number 88">88</div>
+    <svg class="crest" viewBox="190 110 644 820" role="img" aria-label="Advik FC crest"><defs><linearGradient id="csh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14734a"/><stop offset="1" stop-color="#0a4129"/></linearGradient></defs><path d="M512 128 L812 218 L812 520 C812 700 690 820 512 904 C334 820 212 700 212 520 L212 218 Z" fill="url(#csh)" stroke="#c6f24e" stroke-width="22" stroke-linejoin="round"/><path d="M512 168 L776 248 L776 300 L248 300 L248 248 Z" fill="#c6f24e"/><text x="512" y="285" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="800" font-size="100" fill="#0b2a1a" letter-spacing="6">ADVIK</text><text x="512" y="660" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="800" font-size="340" fill="#fff" letter-spacing="10">FC</text><g fill="#c6f24e"><polygon transform="translate(412,760) scale(1.1)" points="0,-22 6.5,-7 23,-7 10,3 15,19 0,9 -15,19 -10,3 -23,-7 -6.5,-7"/><polygon transform="translate(512,775) scale(1.3)" points="0,-22 6.5,-7 23,-7 10,3 15,19 0,9 -15,19 -10,3 -23,-7 -6.5,-7"/><polygon transform="translate(612,760) scale(1.1)" points="0,-22 6.5,-7 23,-7 10,3 15,19 0,9 -15,19 -10,3 -23,-7 -6.5,-7"/></g></svg>
   </div>
   <div class="headline" id="headline"></div>
 </header>
@@ -166,8 +166,7 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 <script id="data" type="application/json">
 {
 "player": {
-"name": "Advik",
-"number": 88
+"name": "Advik"
 },
 "teams": [
 "U9 Academy Strike",
@@ -191,7 +190,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 5,
 "assists": 0,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=uYIrfLqWlaY"
+"full": "https://www.youtube.com/watch?v=uYIrfLqWlaY",
+"shirt": 88
 },
 {
 "season": "Fall 2026",
@@ -206,7 +206,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 3,
 "assists": 2,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=WhAbBYa-uF4"
+"full": "https://www.youtube.com/watch?v=WhAbBYa-uF4",
+"shirt": 88
 },
 {
 "season": "Fall 2026",
@@ -221,7 +222,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 2,
 "assists": 2,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=RYinTZuS4c4"
+"full": "https://www.youtube.com/watch?v=RYinTZuS4c4",
+"shirt": 88
 },
 {
 "season": "Fall 2026",
@@ -236,7 +238,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 3,
 "assists": 0,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=qEPGhWqMy1U"
+"full": "https://www.youtube.com/watch?v=qEPGhWqMy1U",
+"shirt": 88
 },
 {
 "season": "Fall 2026",
@@ -251,7 +254,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 1,
 "assists": 0,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=09V3ZY3_HOs"
+"full": "https://www.youtube.com/watch?v=09V3ZY3_HOs",
+"shirt": 88
 },
 {
 "season": "Fall 2026",
@@ -266,7 +270,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 3,
 "assists": 0,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=sxNKHfFieLQ"
+"full": "https://www.youtube.com/watch?v=sxNKHfFieLQ",
+"shirt": 88
 },
 {
 "season": "Fall 2026",
@@ -281,7 +286,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 3,
 "assists": 0,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=EqPsuD1Zwyw"
+"full": "https://www.youtube.com/watch?v=EqPsuD1Zwyw",
+"shirt": 88
 },
 {
 "season": "Fall 2026",
@@ -296,7 +302,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 4,
 "assists": 0,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=EKaz_jxsg0Y"
+"full": "https://www.youtube.com/watch?v=EKaz_jxsg0Y",
+"shirt": 88
 },
 {
 "season": "Fall 2026",
@@ -311,7 +318,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 5,
 "assists": 0,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=2tW3C59I-e8"
+"full": "https://www.youtube.com/watch?v=2tW3C59I-e8",
+"shirt": 88
 },
 {
 "season": "Fall 2026",
@@ -326,7 +334,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 1,
 "assists": 0,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=hsP3_fH-ceM"
+"full": "https://www.youtube.com/watch?v=hsP3_fH-ceM",
+"shirt": 88
 },
 {
 "season": "Fall 2026",
@@ -341,7 +350,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 3,
 "assists": 0,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=CrKCFd2kJZk"
+"full": "https://www.youtube.com/watch?v=CrKCFd2kJZk",
+"shirt": 88
 },
 {
 "season": "Fall 2026",
@@ -356,7 +366,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 3,
 "assists": 0,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=t4ESupxSYpk"
+"full": "https://www.youtube.com/watch?v=t4ESupxSYpk",
+"shirt": 88
 },
 {
 "season": "Fall 2026",
@@ -371,7 +382,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 1,
 "assists": 1,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=sfmK6R4MPbM"
+"full": "https://www.youtube.com/watch?v=sfmK6R4MPbM",
+"shirt": 88
 },
 {
 "season": "Summer 2026",
@@ -386,7 +398,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 2,
 "assists": 2,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=8MIpj0FXJJU"
+"full": "https://www.youtube.com/watch?v=8MIpj0FXJJU",
+"shirt": 26
 },
 {
 "season": "Summer 2026",
@@ -401,7 +414,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 1,
 "assists": 0,
 "format": "9v9",
-"full": "https://www.youtube.com/watch?v=L2VK5l1GEoo"
+"full": "https://www.youtube.com/watch?v=L2VK5l1GEoo",
+"shirt": 26
 },
 {
 "season": "Summer 2026",
@@ -416,7 +430,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 2,
 "assists": 0,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=DzT6iBcVNVI"
+"full": "https://www.youtube.com/watch?v=DzT6iBcVNVI",
+"shirt": 26
 },
 {
 "season": "Summer 2026",
@@ -431,7 +446,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 3,
 "assists": 0,
 "format": "9v9",
-"full": "https://www.youtube.com/watch?v=5luj0ybUmNY"
+"full": "https://www.youtube.com/watch?v=5luj0ybUmNY",
+"shirt": 26
 },
 {
 "season": "Summer 2026",
@@ -446,7 +462,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 3,
 "assists": 0,
 "format": "9v9",
-"full": "https://www.youtube.com/watch?v=nWGQVdIk48E"
+"full": "https://www.youtube.com/watch?v=nWGQVdIk48E",
+"shirt": 26
 },
 {
 "season": "Summer 2026",
@@ -461,7 +478,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 0,
 "assists": 0,
 "format": "9v9",
-"full": "https://www.youtube.com/watch?v=CNCqhVwxTsQ"
+"full": "https://www.youtube.com/watch?v=CNCqhVwxTsQ",
+"shirt": 26
 },
 {
 "season": "Summer 2026",
@@ -476,7 +494,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 0,
 "assists": 0,
 "format": "9v9",
-"full": "https://www.youtube.com/watch?v=opMa-Gk0sb8"
+"full": "https://www.youtube.com/watch?v=opMa-Gk0sb8",
+"shirt": 26
 },
 {
 "season": "Summer 2026",
@@ -491,7 +510,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 0,
 "assists": 0,
 "format": "9v9",
-"full": "https://www.youtube.com/watch?v=sbZPm8iWNuk"
+"full": "https://www.youtube.com/watch?v=sbZPm8iWNuk",
+"shirt": 26
 },
 {
 "season": "Summer 2026",
@@ -506,7 +526,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 2,
 "assists": 1,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=fUzqPM2s0Mw"
+"full": "https://www.youtube.com/watch?v=fUzqPM2s0Mw",
+"shirt": 26
 },
 {
 "season": "Summer 2026",
@@ -521,7 +542,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 2,
 "assists": 0,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=7nR7Lb88Q34"
+"full": "https://www.youtube.com/watch?v=7nR7Lb88Q34",
+"shirt": 26
 },
 {
 "season": "Summer 2026",
@@ -536,7 +558,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 0,
 "assists": 0,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=hloe7Hn0hy8"
+"full": "https://www.youtube.com/watch?v=hloe7Hn0hy8",
+"shirt": 26
 },
 {
 "season": "Summer 2026",
@@ -551,7 +574,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 0,
 "assists": 0,
 "format": "9v9",
-"full": "https://www.youtube.com/watch?v=VSXWraHnFmk"
+"full": "https://www.youtube.com/watch?v=VSXWraHnFmk",
+"shirt": 26
 },
 {
 "season": "Summer 2026",
@@ -566,7 +590,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 3,
 "assists": 0,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=_pE_mjv4_dw"
+"full": "https://www.youtube.com/watch?v=_pE_mjv4_dw",
+"shirt": 26
 },
 {
 "season": "Spring 2026",
@@ -581,7 +606,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 1,
 "assists": 1,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=kgdC2qYGZeE"
+"full": "https://www.youtube.com/watch?v=kgdC2qYGZeE",
+"shirt": 26
 },
 {
 "season": "Spring 2026",
@@ -596,7 +622,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 3,
 "assists": 0,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=SukgFmhUddw"
+"full": "https://www.youtube.com/watch?v=SukgFmhUddw",
+"shirt": 26
 },
 {
 "season": "Spring 2026",
@@ -611,7 +638,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 2,
 "assists": 2,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=qNOvRSTDXiA"
+"full": "https://www.youtube.com/watch?v=qNOvRSTDXiA",
+"shirt": 26
 },
 {
 "season": "Spring 2026",
@@ -626,7 +654,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 0,
 "assists": 1,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=2zUH8DTWpBk"
+"full": "https://www.youtube.com/watch?v=2zUH8DTWpBk",
+"shirt": 26
 },
 {
 "season": "Spring 2026",
@@ -641,7 +670,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 0,
 "assists": 1,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=-F_4ROayF8M"
+"full": "https://www.youtube.com/watch?v=-F_4ROayF8M",
+"shirt": 26
 },
 {
 "season": "Spring 2026",
@@ -656,7 +686,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 3,
 "assists": 0,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=RgLujHrZaoo"
+"full": "https://www.youtube.com/watch?v=RgLujHrZaoo",
+"shirt": 26
 },
 {
 "season": "Spring 2026",
@@ -671,7 +702,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 2,
 "assists": 1,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=FnkMzjUcimU"
+"full": "https://www.youtube.com/watch?v=FnkMzjUcimU",
+"shirt": 26
 },
 {
 "season": "Spring 2026",
@@ -686,7 +718,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 3,
 "assists": 0,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=ZvBgfaAryIs"
+"full": "https://www.youtube.com/watch?v=ZvBgfaAryIs",
+"shirt": 26
 },
 {
 "season": "Spring 2026",
@@ -701,7 +734,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 4,
 "assists": 2,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=Y9TdO3gGPTQ"
+"full": "https://www.youtube.com/watch?v=Y9TdO3gGPTQ",
+"shirt": 26
 },
 {
 "season": "Spring 2026",
@@ -716,7 +750,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 1,
 "assists": 0,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=NGOiNfUaw_s"
+"full": "https://www.youtube.com/watch?v=NGOiNfUaw_s",
+"shirt": 26
 },
 {
 "season": "Spring 2026",
@@ -731,7 +766,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 2,
 "assists": 0,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=0ByQbUAcVaQ"
+"full": "https://www.youtube.com/watch?v=0ByQbUAcVaQ",
+"shirt": 26
 },
 {
 "season": "Spring 2026",
@@ -746,7 +782,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 2,
 "assists": 0,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=DvvawhFVjLk"
+"full": "https://www.youtube.com/watch?v=DvvawhFVjLk",
+"shirt": 26
 },
 {
 "season": "Fall 2026",
@@ -761,7 +798,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 2,
 "assists": 3,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=iYTh6CoC1Dc"
+"full": "https://www.youtube.com/watch?v=iYTh6CoC1Dc",
+"shirt": 88
 },
 {
 "season": "Fall 2026",
@@ -776,7 +814,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 2,
 "assists": 0,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=KknUQNi7b2c"
+"full": "https://www.youtube.com/watch?v=KknUQNi7b2c",
+"shirt": 88
 },
 {
 "season": "Fall 2026",
@@ -791,7 +830,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 3,
 "assists": 0,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=_TLa6dDqZIg"
+"full": "https://www.youtube.com/watch?v=_TLa6dDqZIg",
+"shirt": 88
 },
 {
 "season": "Fall 2026",
@@ -806,7 +846,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 3,
 "assists": 2,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=EfROCu9hc7o"
+"full": "https://www.youtube.com/watch?v=EfROCu9hc7o",
+"shirt": 88
 },
 {
 "season": "Fall 2026",
@@ -821,7 +862,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 5,
 "assists": 2,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=SpBreD2eXUU"
+"full": "https://www.youtube.com/watch?v=SpBreD2eXUU",
+"shirt": 88
 },
 {
 "season": "Fall 2026",
@@ -836,7 +878,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 2,
 "assists": 0,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=D-pX6q3K2_8"
+"full": "https://www.youtube.com/watch?v=D-pX6q3K2_8",
+"shirt": 88
 },
 {
 "season": "Fall 2026",
@@ -851,7 +894,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 4,
 "assists": 3,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=LJ8x1wCEj_4"
+"full": "https://www.youtube.com/watch?v=LJ8x1wCEj_4",
+"shirt": 88
 },
 {
 "season": "Fall 2026",
@@ -866,7 +910,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 5,
 "assists": 1,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=2Y1GvabGBks"
+"full": "https://www.youtube.com/watch?v=2Y1GvabGBks",
+"shirt": 88
 },
 {
 "season": "Fall 2026",
@@ -880,7 +925,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "ga": 3,
 "goals": 0,
 "assists": 7,
-"format": "7v7"
+"format": "7v7",
+"shirt": 88
 },
 {
 "season": "Fall 2026",
@@ -895,7 +941,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 0,
 "assists": 0,
 "format": "7v7",
-"full": "https://www.youtube.com/watch?v=wr30F56hp8g"
+"full": "https://www.youtube.com/watch?v=wr30F56hp8g",
+"shirt": 88
 },
 {
 "season": "Fall 2026",
@@ -909,7 +956,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "ga": 6,
 "goals": 1,
 "assists": 2,
-"format": "7v7"
+"format": "7v7",
+"shirt": 88
 },
 {
 "season": "Fall 2026",
@@ -923,7 +971,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "ga": 4,
 "goals": 0,
 "assists": 1,
-"format": "7v7"
+"format": "7v7",
+"shirt": 88
 }
 ],
 "upcoming": []
@@ -960,7 +1009,7 @@ function render(){
   const M=D.matches.filter(m=>inScope(m)).sort((a,b)=>a.date.localeCompare(b.date));
   const T=totals(M);
   const sLabel=season===ALL?'All seasons':season,tLabel=team===ALL?'All teams':team;
-  $('heroSub').textContent=`#${D.player.number} · ${tLabel} · ${sLabel}`;
+  $('heroSub').textContent=`Match centre · ${tLabel} · ${sLabel}`;
   $('statsTitle').textContent=season===ALL&&team===ALL?'Overall stats':`Stats · ${tLabel} · ${sLabel}`;
   $('headline').innerHTML=[[T.apps,'Matches'],[T.goals,'Goals'],[T.ast,'Assists']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
   const stats=[[T.goals+T.ast,'Goal involvements'],[T.apps?(T.goals/T.apps).toFixed(2):'0','Goals per match'],[T.hat,'Hat-tricks (3+ goals)'],[T.best,'Most goals in a match'],
@@ -998,7 +1047,7 @@ function render(){
       <div class="sc ${r}">${m.gf}–${m.ga}</div></button>
       ${isOpen?`<div class="det">
         <div><b>${r==='W'?'Won':r==='L'?'Lost':'Drew'} ${m.gf}–${m.ga}</b> · ${where}${m.format?' · '+esc(m.format):''}${m.round?' · '+esc(m.round):''}</div>
-        <div style="margin-top:4px">Advik: ${plural(m.goals,'goal')}, ${plural(m.assists,'assist')}${m.gf?` · ${Math.round(m.goals/m.gf*100)}% of the team's goals`:''}</div>
+        <div style="margin-top:4px">Advik${m.shirt?' (#'+esc(m.shirt)+')':''}: ${plural(m.goals,'goal')}, ${plural(m.assists,'assist')}${m.gf?` · ${Math.round(m.goals/m.gf*100)}% of the team's goals`:''}</div>
         <div class="muted" style="margin-top:4px">${esc(m.season)}</div>
         ${okUrl(m.reel)||okUrl(m.full)?`<div class="links">${okUrl(m.reel)?`<a class="hl" href="${esc(m.reel)}" target="_blank" rel="noopener">Watch highlight</a>`:''}${okUrl(m.full)?`<a href="${esc(m.full)}" target="_blank" rel="noopener">Full match</a>`:''}</div>`:''}
       </div>`:''}</div>`}).join(''):'<p class="muted" style="padding:12px 4px">No matches for this filter.</p>';
