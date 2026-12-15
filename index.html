@@ -62,7 +62,7 @@ button,select{font:inherit;font-size:16px}
       <span class="tag">Team Chicago</span>
       <div class="pos"><b>CAM</b><span>Attacking<br>midfielder</span></div>
       <h1 class="vh">Advik FC</h1>
-      <div class="sub" id="heroSub">All teams · All seasons</div>
+      <div class="sub" id="heroSub">Career stats</div>
       <div class="season"><select id="seasonSel" aria-label="Season"></select></div>
     </div>
     <img class="logo" src="logo.png" alt="Advik FC logo" width="897" height="1127">
@@ -1014,7 +1014,7 @@ function render(){
   const M=D.matches.filter(m=>inScope(m)).sort((a,b)=>a.date.localeCompare(b.date));
   const T=totals(M);
   const sLabel=season===ALL?'All seasons':season,tLabel=team===ALL?'All teams':team;
-  $('heroSub').textContent=`${tLabel} · ${sLabel}`;
+  $('heroSub').textContent=season===ALL&&team===ALL?'Career stats':team===ALL?`${sLabel} · all teams`:season===ALL?`${tLabel} · all seasons`:`${tLabel} · ${sLabel}`;
   $('statsTitle').textContent=season===ALL&&team===ALL?'Overall stats':`Stats · ${tLabel} · ${sLabel}`;
   $('headline').innerHTML=[[T.apps,'Matches'],[T.goals,'Goals'],[T.ast,'Assists']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
   const stats=[[T.goals+T.ast,'Goal involvements'],[T.apps?(T.goals/T.apps).toFixed(2):'0','Goals per match'],[T.hat,'Hat-tricks (3+ goals)'],[T.best,'Most goals in a match'],
