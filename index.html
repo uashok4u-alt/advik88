@@ -57,6 +57,8 @@ button,select{font:inherit;font-size:16px}
 
 .social{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.social a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(212,175,55,.5);color:#fff;text-decoration:none;font-size:14px;font-weight:600}.social a:hover{background:rgba(212,175,55,.18)}.social svg{width:18px;height:18px;color:var(--lime)}
 @media(max-width:520px){.social a{padding:0;width:42px;justify-content:center}.social a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.social svg{width:20px;height:20px}}
+
+.rt{display:flex;align-items:center;gap:8px}.vid{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;background:var(--pitch);flex:none}.vid svg{width:14px;height:14px;fill:var(--lime);margin-left:2px}.vid.sm{width:20px;height:20px;vertical-align:-5px}.vid.sm svg{width:10px;height:10px}.hint{font-size:13px;color:var(--mute);margin:-4px 0 10px}
 </style>
 </head>
 <body>
@@ -183,6 +185,7 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 @media(max-width:480px){.det{padding-left:2px}}
 </style>
 <h2>Matches</h2>
+<p class="hint">Tap a match for details. <span class="vid sm"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span> = full match video</p>
 <div class="filters" id="filters">
   <button data-f="all" aria-pressed="true">All</button>
   <button data-f="scored" aria-pressed="false">He scored</button>
@@ -1082,7 +1085,7 @@ function render(){
     return `<div class="match"><button class="mrow" data-id="${esc(id)}" aria-expanded="${isOpen}">
       <div class="date"><b>${day(m.date)}</b>${mon(m.date)}</div>
       <div class="opp">${m.venue==='A'?'at':'vs'} ${esc(m.opp)}${m.goals>=3?'<span class="potm">Hat-trick</span>':''}<small>${esc(m.team)} · ${esc(m.comp)}${m.format?' · '+esc(m.format):''}</small>${tags?`<div class="mine">${tags}</div>`:''}</div>
-      <div class="sc ${r}">${m.gf}–${m.ga}</div></button>
+      <div class="rt">${okUrl(m.full)?'<span class="vid" title="Full match video" aria-label="Full match video"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>':''}<div class="sc ${r}">${m.gf}–${m.ga}</div></div></button>
       ${isOpen?`<div class="det">
         <div><b>${r==='W'?'Won':r==='L'?'Lost':'Drew'} ${m.gf}–${m.ga}</b> · ${where}${m.format?' · '+esc(m.format):''}${m.round?' · '+esc(m.round):''}</div>
         <div style="margin-top:4px">Advik${m.shirt?' (#'+esc(m.shirt)+')':''}: ${plural(m.goals,'goal')}, ${plural(m.assists,'assist')}${m.gf?` · ${Math.round(m.goals/m.gf*100)}% of the team's goals`:''}</div>
