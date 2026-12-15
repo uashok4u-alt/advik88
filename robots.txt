@@ -1,2 +1,28 @@
+# Allow link-preview bots (WhatsApp, iMessage, Instagram, Facebook, X, Slack, Discord, LinkedIn, Telegram)
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Facebot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: Slackbot-LinkExpanding
+Allow: /
+
+User-agent: Discordbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
+# Keep the site out of search engines
 User-agent: *
 Disallow: /
