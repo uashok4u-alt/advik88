@@ -1048,7 +1048,7 @@ const res=m=>m.gf>m.ga?'W':m.gf<m.ga?'L':'D';
 const okUrl=u=>typeof u==='string'&&u.startsWith('https://');
 
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function countUp(){if(RM)return;document.querySelectorAll('#headline b[data-v]').forEach(b=>{const t=+b.dataset.v,s=performance.now(),d=1100;b.textContent='0';const f=n=>{const p=Math.min(1,(n-s)/d),e=1-Math.pow(1-p,3);b.textContent=Math.round(t*e);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+function countUp(){if(RM||document.hidden)return;document.querySelectorAll('#headline b[data-v]').forEach(b=>{const t=+b.dataset.v,s=performance.now(),d=1100;b.textContent='0';const f=n=>{const p=Math.min(1,(n-s)/d),e=1-Math.pow(1-p,3);b.textContent=Math.round(t*e);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 const ALL='__all';
 const seasonKey=s=>{const[t,y]=s.split(' ');return +y*10+({Winter:0,Spring:1,Summer:2,Fall:3}[t]??0)};
 const seasons=[...new Set(D.matches.concat(D.upcoming).map(m=>m.season))].sort((a,b)=>seasonKey(a)-seasonKey(b));
