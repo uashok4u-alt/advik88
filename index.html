@@ -82,7 +82,15 @@ button,select{font:inherit;font-size:16px}
 .tag{display:inline-block;background:var(--lime);color:#0b1f3a;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px}
 .hin h1{font:800 clamp(44px,12vw,76px)/.95 Poppins,"Arial Black",sans-serif;margin:10px 0 4px}
 .sub{opacity:.7;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.logo{order:-1;width:clamp(120px,34vw,220px);height:auto;mix-blend-mode:lighten}
+.logowrap{order:-1;position:relative;display:block;width:clamp(120px,34vw,220px)}
+.logowrap>*{animation:drop .9s cubic-bezier(.2,1.4,.4,1) both}
+.logo{display:block;width:100%;height:auto;mix-blend-mode:lighten}
+.ball{position:absolute;left:47.83%;top:58.03%;width:12.93%;aspect-ratio:1;border-radius:50%;background:url(logo.png) 54.93% 64.69%/773.3% auto no-repeat;animation:drop .9s cubic-bezier(.2,1.4,.4,1) both,spin 6s 1.2s cubic-bezier(.3,.7,.3,1) infinite}
+.shine{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(logo-mask.png) 0 0/100% 100%;mask:url(logo-mask.png) 0 0/100% 100%;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%) no-repeat;background-size:260% 100%;background-position:160% 0;animation:drop .9s cubic-bezier(.2,1.4,.4,1) both,shine 5s 1.6s ease-in-out infinite}
+@keyframes drop{0%{opacity:0;transform:translateY(-28px) scale(.92)}100%{opacity:1;transform:none}}
+@keyframes spin{0%{transform:rotate(0)}22%{transform:rotate(360deg)}100%{transform:rotate(360deg)}}
+@keyframes shine{0%{background-position:160% 0}28%{background-position:-60% 0}100%{background-position:-60% 0}}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .season{margin-top:10px}
 .season select{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:8px 12px;min-height:44px;max-width:100%}
@@ -103,7 +111,7 @@ button,select{font:inherit;font-size:16px}
       <div class="season"><select id="seasonSel" aria-label="Season"></select></div>
       <div class="social"><a href="https://www.instagram.com/advik_a_26/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a><a href="https://www.youtube.com/@advikontheball" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#0b1f3a"/></svg><span>YouTube</span></a></div>
     </div>
-    <img class="logo" src="logo.png" alt="Advik FC logo" width="897" height="1127">
+    <span class="logowrap"><img class="logo" src="logo.png" alt="Advik FC logo" width="897" height="1127"><span class="ball" aria-hidden="true"></span><span class="shine" aria-hidden="true"></span></span>
     <aside class="latest" id="latest" aria-label="Latest match"></aside>
   </div>
   <div class="headline" id="headline"></div>
@@ -1038,6 +1046,9 @@ const mon=d=>parse(d).toLocaleDateString('en-US',{month:'short'});
 const day=d=>parse(d).getDate();
 const res=m=>m.gf>m.ga?'W':m.gf<m.ga?'L':'D';
 const okUrl=u=>typeof u==='string'&&u.startsWith('https://');
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(){if(RM)return;document.querySelectorAll('#headline b[data-v]').forEach(b=>{const t=+b.dataset.v,s=performance.now(),d=1100;b.textContent='0';const f=n=>{const p=Math.min(1,(n-s)/d),e=1-Math.pow(1-p,3);b.textContent=Math.round(t*e);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 const ALL='__all';
 const seasonKey=s=>{const[t,y]=s.split(' ');return +y*10+({Winter:0,Spring:1,Summer:2,Fall:3}[t]??0)};
 const seasons=[...new Set(D.matches.concat(D.upcoming).map(m=>m.season))].sort((a,b)=>seasonKey(a)-seasonKey(b));
@@ -1061,7 +1072,8 @@ function render(){
   const sLabel=season===ALL?'All seasons':season,tLabel=team===ALL?'All teams':team;
   $('heroSub').textContent=season===ALL&&team===ALL?'Career stats':team===ALL?`${sLabel} · all teams`:season===ALL?`${tLabel} · all seasons`:`${tLabel} · ${sLabel}`;
   $('statsTitle').textContent=season===ALL&&team===ALL?'Overall stats':`Stats · ${tLabel} · ${sLabel}`;
-  $('headline').innerHTML=[[T.apps,'Matches'],[T.goals,'Goals'],[T.ast,'Assists']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+  $('headline').innerHTML=[[T.apps,'Matches'],[T.goals,'Goals'],[T.ast,'Assists']].map(([v,l])=>`<div><b data-v="${v}">${v}</b><span>${l}</span></div>`).join('');
+  if(!window.__counted){window.__counted=1;countUp();}
   const stats=[[T.goals+T.ast,'Goal involvements'],[T.apps?(T.goals/T.apps).toFixed(2):'0','Goals per match'],[T.hat,'Hat-tricks (3+ goals)'],[T.best,'Most goals in a match'],
     [`${T.scoredIn}/${T.apps}`,'Matches he scored in'],[T.tg?Math.round(T.goals/T.tg*100)+'%':'–','Share of team goals'],[T.apps?Math.round(T.w/T.apps*100)+'%':'–','Win rate'],[`${T.w}-${T.d}-${T.l}`,'Record (W-D-L)']];
   $('stats').innerHTML=stats.map(([v,l])=>`<div class="st"><b class="num">${esc(v)}</b><span>${l}</span></div>`).join('');
@@ -1119,6 +1131,8 @@ $('matches').addEventListener('click',e=>{const b=e.target.closest('.mrow');if(!
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,150)});
 if(D.updated){const u=parse(D.updated);$('upd').textContent='Updated '+u.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+' ·';}
 render();
+
+if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('main h2,main .grid,main .panel,main .filters,main .hint').forEach(el=>{el.classList.add('rv');io.observe(el)})}
 }
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "519bb7e52be84c20af203741980099a5"}'></script><!-- End Cloudflare Web Analytics -->
