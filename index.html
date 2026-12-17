@@ -70,6 +70,14 @@ button,select{font:inherit;font-size:16px}
 @media(max-width:520px){.social a{padding:0;width:42px;justify-content:center}.social a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.social svg{width:20px;height:20px}}
 
 .rt{display:flex;align-items:center;gap:8px}.vid{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;background:var(--pitch);flex:none}.vid svg{width:14px;height:14px;fill:var(--lime);margin-left:2px}.vid.sm{width:20px;height:20px;vertical-align:-5px}.vid.sm svg{width:10px;height:10px}.hint{font-size:13px;color:var(--mute);margin:-4px 0 10px}
+
+.hon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hc{display:flex;gap:12px;align-items:flex-start;background:var(--pitch);color:#fff;border-radius:14px;padding:14px 16px;border:1px solid rgba(212,175,55,.45)}
+.hc svg{flex:none;width:34px;height:34px;color:var(--lime)}
+.hc b{display:block;font:800 17px/1.2 Poppins,"Arial Black",sans-serif;color:var(--lime)}
+.hc .ev{font-weight:600;font-size:14px;margin-top:2px}.hc .tm{font-size:12px;opacity:.7}.hc .nt{font-size:12.5px;opacity:.85;margin-top:6px;line-height:1.35}
+.champ{display:inline-block;background:var(--pitch);color:var(--lime);border:1px solid var(--lime);border-radius:6px;font-size:12px;font-weight:700;padding:0 6px;margin-left:6px;vertical-align:2px}
+@media(max-width:520px){.hon{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -137,6 +145,7 @@ button,select{font:inherit;font-size:16px}
 .st span{font-size:13px;color:var(--mute);line-height:1.25;display:block;margin-top:4px}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<section id="honSec"><h2>Honours</h2><div class="hon" id="honours"></div></section>
 <h2 id="statsTitle">Overall stats</h2>
 <div class="grid" id="stats"></div>
 
@@ -311,7 +320,8 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "assists": 0,
 "format": "7v7",
 "full": "https://www.youtube.com/watch?v=09V3ZY3_HOs",
-"shirt": 88
+"shirt": 88,
+"badge": "Champions"
 },
 {
 "season": "Fall 2026",
@@ -1032,7 +1042,23 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 }
 ],
 "upcoming": [],
-"updated": "2026-12-14"
+"updated": "2026-12-16",
+"honours": [
+{
+"kind": "trophy",
+"title": "Champions",
+"event": "Puma Fall Classic 2026",
+"team": "U10 Academy Strike",
+"note": "Won all 4 games · 11 goals · scored the winner in the 1–0 final"
+},
+{
+"kind": "medal",
+"title": "Player of the Match",
+"event": "Schaumburg Soccerfest 2026",
+"team": "U10 Academy Strike",
+"note": ""
+}
+]
 }
 </script>
 <script>
@@ -1048,6 +1074,9 @@ const okUrl=u=>typeof u==='string'&&u.startsWith('https://');
 
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function countUp(){if(RM||document.hidden)return;document.querySelectorAll('#headline b[data-v]').forEach(b=>{const t=+b.dataset.v,s=performance.now(),d=1100;b.textContent='0';const f=n=>{const p=Math.min(1,(n-s)/d),e=1-Math.pow(1-p,3);b.textContent=Math.round(t*e);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+
+const ICON={trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a4 4 0 0 1-4 4M7 5H4v2a4 4 0 0 0 4 4"/></svg>',medal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3l3 6M17 3l-3 6"/><circle cx="12" cy="15" r="6"/><path d="M12 12.5l.8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.2z"/></svg>'};
+function drawHonours(){const H=D.honours||[];$('honSec').hidden=!H.length;$('honours').innerHTML=H.map(x=>`<div class="hc">${ICON[x.kind]||ICON.trophy}<div><b>${esc(x.title)}</b><div class="ev">${esc(x.event)}</div><div class="tm">${esc(x.team)}</div>${x.note?`<div class="nt">${esc(x.note)}</div>`:''}</div></div>`).join('')}
 const ALL='__all';
 const seasonKey=s=>{const[t,y]=s.split(' ');return +y*10+({Winter:0,Spring:1,Summer:2,Fall:3}[t]??0)};
 const seasons=[...new Set(D.matches.concat(D.upcoming).map(m=>m.season))].sort((a,b)=>seasonKey(a)-seasonKey(b));
@@ -1107,7 +1136,7 @@ function render(){
     const where=m.venue==='H'?'Home':m.venue==='A'?'Away':'Neutral ground';
     return `<div class="match"><button class="mrow" data-id="${esc(id)}" aria-expanded="${isOpen}">
       <div class="date"><b>${day(m.date)}</b>${mon(m.date)}</div>
-      <div class="opp">${m.venue==='A'?'at':'vs'} ${esc(m.opp)}${m.goals>=3?'<span class="potm">Hat-trick</span>':''}<small>${esc(m.team)} · ${esc(m.comp)}${m.format?' · '+esc(m.format):''}</small>${tags?`<div class="mine">${tags}</div>`:''}</div>
+      <div class="opp">${m.venue==='A'?'at':'vs'} ${esc(m.opp)}${m.badge?'<span class="champ">'+esc(m.badge)+'</span>':''}${m.goals>=3?'<span class="potm">Hat-trick</span>':''}<small>${esc(m.team)} · ${esc(m.comp)}${m.format?' · '+esc(m.format):''}</small>${tags?`<div class="mine">${tags}</div>`:''}</div>
       <div class="rt">${okUrl(m.full)?'<span class="vid" title="Full match video" aria-label="Full match video"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>':''}<div class="sc ${r}">${m.gf}–${m.ga}</div></div></button>
       ${isOpen?`<div class="det">
         <div><b>${r==='W'?'Won':r==='L'?'Lost':'Drew'} ${m.gf}–${m.ga}</b> · ${where}${m.format?' · '+esc(m.format):''}${m.round?' · '+esc(m.round):''}</div>
@@ -1129,9 +1158,10 @@ $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(
 $('matches').addEventListener('click',e=>{const b=e.target.closest('.mrow');if(!b)return;const id=b.dataset.id;open=open===id?null:id;render()});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,150)});
 if(D.updated){const u=parse(D.updated);$('upd').textContent='Updated '+u.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+' ·';}
+drawHonours();
 render();
 if(!RM){const P=[...document.querySelectorAll('.logowrap .pose')];let k=0;setInterval(()=>{if(document.hidden)return;P[k].classList.remove('on');k=(k+1)%P.length;P[k].classList.add('on')},3200)}
-if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('main h2,main .grid,main .panel,main .filters,main .hint').forEach(el=>{el.classList.add('rv');io.observe(el)})}
+if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('main h2,main .hon,main .grid,main .panel,main .filters,main .hint').forEach(el=>{el.classList.add('rv');io.observe(el)})}
 }
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "519bb7e52be84c20af203741980099a5"}'></script><!-- End Cloudflare Web Analytics -->
