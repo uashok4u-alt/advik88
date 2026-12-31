@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Advik FC · Match Centre</title>
-<meta name="description" content="Advik FC match centre: 105 goals and 37 assists in 50 matches. CAM, Team Chicago. Every match, stat and full-match video.">
+<meta name="description" content="Advik FC match centre: 108 goals and 41 assists in 56 matches. CAM, Team Chicago. Every match, stat and full-match video.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://advikfc.com/">
 <meta property="og:title" content="Advik FC · Match Centre">
-<meta property="og:description" content="105 goals · 37 assists · 50 matches. CAM, Team Chicago. Every match, stat and full-match video.">
+<meta property="og:description" content="108 goals · 41 assists · 56 matches. CAM, Team Chicago. Every match, stat and full-match video.">
 <meta property="og:image" content="https://advikfc.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -218,6 +218,7 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
   <button data-f="scored" aria-pressed="false">He scored</button>
   <button data-f="W" aria-pressed="false">Wins</button>
   <button data-f="7v7" aria-pressed="false">7v7</button>
+  <button data-f="8v8" aria-pressed="false">8v8</button>
   <button data-f="9v9" aria-pressed="false">9v9</button>
 </div>
 <div class="panel" style="padding:2px 12px" id="matches"></div>
@@ -239,9 +240,100 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "U10 Academy Strike",
 "U10 Academy Aero",
 "U10 Academy Swoosh",
-"U11 Academy Strike"
+"U11 Academy Strike",
+"Freedom (All-American)"
 ],
 "matches": [
+{
+"season": "Fall 2026",
+"team": "Freedom (All-American)",
+"date": "2026-12-19",
+"venue": "N",
+"opp": "Stars",
+"comp": "All-American Golden Cup",
+"round": "Match 1",
+"gf": 1,
+"ga": 5,
+"goals": 1,
+"assists": 0,
+"format": "8v8",
+"shirt": 53
+},
+{
+"season": "Fall 2026",
+"team": "Freedom (All-American)",
+"date": "2026-12-19",
+"venue": "N",
+"opp": "Liberty",
+"comp": "All-American Golden Cup",
+"round": "Match 2",
+"gf": 4,
+"ga": 1,
+"goals": 0,
+"assists": 2,
+"format": "8v8",
+"shirt": 53
+},
+{
+"season": "Fall 2026",
+"team": "Freedom (All-American)",
+"date": "2026-12-20",
+"venue": "N",
+"opp": "Stripes",
+"comp": "All-American Golden Cup",
+"round": "Match 3",
+"gf": 3,
+"ga": 0,
+"goals": 0,
+"assists": 1,
+"format": "8v8",
+"shirt": 53
+},
+{
+"season": "Fall 2026",
+"team": "Freedom (All-American)",
+"date": "2026-12-20",
+"venue": "N",
+"opp": "Stars",
+"comp": "All-American Golden Cup",
+"round": "Match 4",
+"gf": 1,
+"ga": 4,
+"goals": 0,
+"assists": 0,
+"format": "8v8",
+"shirt": 53
+},
+{
+"season": "Fall 2026",
+"team": "Freedom (All-American)",
+"date": "2026-12-21",
+"venue": "N",
+"opp": "Stripes",
+"comp": "All-American Golden Cup",
+"round": "Semi-final",
+"gf": 4,
+"ga": 1,
+"goals": 2,
+"assists": 1,
+"format": "8v8",
+"shirt": 53
+},
+{
+"season": "Fall 2026",
+"team": "Freedom (All-American)",
+"date": "2026-12-21",
+"venue": "N",
+"opp": "Stars",
+"comp": "All-American Golden Cup",
+"round": "Final",
+"gf": 0,
+"ga": 2,
+"goals": 0,
+"assists": 0,
+"format": "8v8",
+"shirt": 53
+},
 {
 "season": "Fall 2026",
 "team": "U10 Academy Strike",
@@ -1041,7 +1133,7 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 }
 ],
 "upcoming": [],
-"updated": "2026-12-16",
+"updated": "2026-12-30",
 "honours": []
 }
 </script>
@@ -1098,7 +1190,7 @@ function render(){
   const row=(k,t,btn)=>`<tr><td>${btn?`<button data-t="${esc(k)}">${esc(k)}</button>`:esc(k)}</td><td>${t.apps}</td><td>${t.goals}</td><td>${t.ast}</td><td>${(t.goals/t.apps).toFixed(2)}</td><td>${Math.round(t.w/t.apps*100)}%</td></tr>`;
   $('byTeam').innerHTML=rows.length?head+'<tbody>'+rows.map(([k,t])=>row(k,t,byTeam)).join('')+'</tbody>'+(rows.length>1?'<tfoot>'+row('Total',T,false)+'</tfoot>':''):'<tbody><tr><td class="muted">No matches yet</td></tr></tbody>';
 
-  $('byFormat').textContent=['7v7','9v9'].map(f=>{const t=totals(M.filter(m=>m.format===f));return t.apps?`${f}: ${t.apps} matches, ${t.goals} goals, ${t.ast} assists (${(t.goals/t.apps).toFixed(2)} per match)`:''}).filter(Boolean).join('  ·  ');
+  $('byFormat').textContent=['7v7','8v8','9v9'].map(f=>{const t=totals(M.filter(m=>m.format===f));return t.apps?`${f}: ${t.apps} matches, ${t.goals} goals, ${t.ast} assists (${(t.goals/t.apps).toFixed(2)} per match)`:''}).filter(Boolean).join('  ·  ');
 
   const lm=M[M.length-1];
   $('latest').innerHTML=lm?`<div class="lab">Latest match</div><div class="opp">${lm.venue==='A'?'at':'vs'} ${esc(lm.opp)}</div><div class="meta">${day(lm.date)} ${mon(lm.date)} · ${esc(lm.team)} · ${esc(lm.comp)}</div><div class="row"><div class="score">${lm.gf}–${lm.ga} <span class="pill ${res(lm)}" style="display:inline-grid;width:30px;height:30px;font-size:15px;vertical-align:6px">${res(lm)}</span></div><div class="mine">${lm.goals} G · ${lm.assists} A</div></div><div class="frm"><i>Form</i>${M.slice(-5).map(m=>`<span class="${res(m)}">${res(m)}</span>`).join('')}</div>`:'';
@@ -1114,7 +1206,7 @@ function render(){
   let L=[...M].reverse();
   if(filter==='scored')L=L.filter(m=>m.goals);
   if(filter==='W')L=L.filter(m=>res(m)==='W');
-  if(filter==='7v7'||filter==='9v9')L=L.filter(m=>m.format===filter);
+  if(filter==='7v7'||filter==='8v8'||filter==='9v9')L=L.filter(m=>m.format===filter);
   $('matches').innerHTML=L.length?L.map(m=>{const id=m.date+'|'+m.opp+'|'+m.team,r=res(m),isOpen=open===id;
     const tags=[m.goals?`<span>${m.goals} G</span>`:'',m.assists?`<span>${m.assists} A</span>`:''].join('');
     const where=m.venue==='H'?'Home':m.venue==='A'?'Away':'Neutral ground';
