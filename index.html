@@ -259,7 +259,9 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 1,
 "assists": 0,
 "format": "8v8",
-"shirt": 53
+"shirt": 53,
+"reel": "https://www.instagram.com/reel/DhVhdupzkf_/",
+"reelLabel": "Tournament highlights"
 },
 {
 "season": "Fall 2026",
@@ -274,7 +276,9 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 0,
 "assists": 2,
 "format": "8v8",
-"shirt": 53
+"shirt": 53,
+"reel": "https://www.instagram.com/reel/DhVhdupzkf_/",
+"reelLabel": "Tournament highlights"
 },
 {
 "season": "Fall 2026",
@@ -289,7 +293,9 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 0,
 "assists": 1,
 "format": "8v8",
-"shirt": 53
+"shirt": 53,
+"reel": "https://www.instagram.com/reel/DhVhdupzkf_/",
+"reelLabel": "Tournament highlights"
 },
 {
 "season": "Fall 2026",
@@ -304,7 +310,9 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 0,
 "assists": 0,
 "format": "8v8",
-"shirt": 53
+"shirt": 53,
+"reel": "https://www.instagram.com/reel/DhVhdupzkf_/",
+"reelLabel": "Tournament highlights"
 },
 {
 "season": "Fall 2026",
@@ -319,7 +327,9 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 2,
 "assists": 1,
 "format": "8v8",
-"shirt": 53
+"shirt": 53,
+"reel": "https://www.instagram.com/reel/DhVhdupzkf_/",
+"reelLabel": "Tournament highlights"
 },
 {
 "season": "Fall 2026",
@@ -334,7 +344,9 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "goals": 0,
 "assists": 0,
 "format": "8v8",
-"shirt": 53
+"shirt": 53,
+"reel": "https://www.instagram.com/reel/DhVhdupzkf_/",
+"reelLabel": "Tournament highlights"
 },
 {
 "season": "Fall 2026",
@@ -1257,7 +1269,7 @@ function render(){
         <div><b>${r==='W'?'Won':r==='L'?'Lost':'Drew'} ${m.gf}–${m.ga}</b> · ${where}${m.format?' · '+esc(m.format):''}${m.round?' · '+esc(m.round):''}</div>
         <div style="margin-top:4px">Advik${m.shirt?' (#'+esc(m.shirt)+')':''}: ${plural(m.goals,'goal')}, ${plural(m.assists,'assist')}${m.gf?` · ${Math.round(m.goals/m.gf*100)}% of the team's goals`:''}</div>
         <div class="muted" style="margin-top:4px">${esc(m.season)}</div>
-        ${okUrl(m.reel)||okUrl(m.full)?`<div class="links">${okUrl(m.reel)?`<a class="hl" href="${esc(m.reel)}" target="_blank" rel="noopener">Watch highlight</a>`:''}${okUrl(m.full)?`<a href="${esc(m.full)}" target="_blank" rel="noopener">Full match</a>`:''}</div>`:''}
+        ${okUrl(m.reel)||okUrl(m.full)?`<div class="links">${okUrl(m.reel)?`<a class="hl" href="${esc(m.reel)}" target="_blank" rel="noopener">${esc(m.reelLabel||'Watch highlight')}</a>`:''}${okUrl(m.full)?`<a href="${esc(m.full)}" target="_blank" rel="noopener">Full match</a>`:''}</div>`:''}
       </div>`:''}</div>`}).join(''):'<p class="muted" style="padding:12px 4px">No matches for this filter.</p>';
 
   const U=D.upcoming.filter(m=>inScope(m)).sort((a,b)=>a.date.localeCompare(b.date));
