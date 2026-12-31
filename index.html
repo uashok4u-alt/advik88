@@ -241,12 +241,12 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "U10 Academy Aero",
 "U10 Academy Swoosh",
 "U11 Academy Strike",
-"Freedom (All-American)"
+"Freedom"
 ],
 "matches": [
 {
 "season": "Fall 2026",
-"team": "Freedom (All-American)",
+"team": "Freedom",
 "date": "2026-12-19",
 "venue": "N",
 "opp": "Stars",
@@ -261,7 +261,7 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 },
 {
 "season": "Fall 2026",
-"team": "Freedom (All-American)",
+"team": "Freedom",
 "date": "2026-12-19",
 "venue": "N",
 "opp": "Liberty",
@@ -276,7 +276,7 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 },
 {
 "season": "Fall 2026",
-"team": "Freedom (All-American)",
+"team": "Freedom",
 "date": "2026-12-20",
 "venue": "N",
 "opp": "Stripes",
@@ -291,7 +291,7 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 },
 {
 "season": "Fall 2026",
-"team": "Freedom (All-American)",
+"team": "Freedom",
 "date": "2026-12-20",
 "venue": "N",
 "opp": "Stars",
@@ -306,7 +306,7 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 },
 {
 "season": "Fall 2026",
-"team": "Freedom (All-American)",
+"team": "Freedom",
 "date": "2026-12-21",
 "venue": "N",
 "opp": "Stripes",
@@ -321,7 +321,7 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 },
 {
 "season": "Fall 2026",
-"team": "Freedom (All-American)",
+"team": "Freedom",
 "date": "2026-12-21",
 "venue": "N",
 "opp": "Stars",
@@ -1139,14 +1139,14 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "kind": "medal",
 "title": "Golden Ball",
 "event": "Soccer Youth All-American Golden Cup 2026",
-"team": "Freedom (All-American)",
+"team": "Freedom",
 "note": "Shared by four players"
 },
 {
 "kind": "medal",
 "title": "Playmaker",
 "event": "Soccer Youth All-American Golden Cup 2026",
-"team": "Freedom (All-American)",
+"team": "Freedom",
 "note": "Most assists · 4 in 6 games"
 },
 {
@@ -1160,7 +1160,7 @@ td button{background:none;border:0;padding:0;color:inherit;font-weight:700;text-
 "kind": "trophy",
 "title": "Runner-up",
 "event": "Soccer Youth All-American Golden Cup 2026",
-"team": "Freedom (All-American)",
+"team": "Freedom",
 "note": "Reached the final · 2 goals and an assist in the semi-final"
 },
 {
@@ -1195,6 +1195,7 @@ const seasons=[...new Set(D.matches.concat(D.upcoming).map(m=>m.season))].sort((
 const teams=D.teams&&D.teams.length?D.teams:[...new Set(D.matches.map(m=>m.team))];
 let season=ALL,team=ALL,filter='all',open=null;
 $('seasonSel').innerHTML=`<option value="${ALL}">All seasons</option>`+seasons.slice().reverse().map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');
+const TEAM_LONG={'Freedom':'Freedom (All-American)'}; // longer name, By team table only
 const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 function drawChips(){
   $('teams').innerHTML=[[ALL,'All teams'],...teams.map(t=>[t,t])].map(([v,l])=>`<button class="chip" data-t="${esc(v)}" aria-pressed="${v===team}">${esc(l)}</button>`).join('');
@@ -1223,7 +1224,7 @@ function render(){
   const keys=byTeam?teams:seasons;
   const rows=keys.map(k=>{const R=D.matches.filter(m=>byTeam?(inScope(m,false)&&m.team===k):(m.team===team&&m.season===k));return[k,totals(R)]}).filter(([,t])=>t.apps);
   const head=`<thead><tr><th>${byTeam?'Team':'Season'}</th><th>MP</th><th>G</th><th>A</th><th>G/MP</th><th>W%</th></tr></thead>`;
-  const row=(k,t,btn)=>`<tr><td>${btn?`<button data-t="${esc(k)}">${esc(k)}</button>`:esc(k)}</td><td>${t.apps}</td><td>${t.goals}</td><td>${t.ast}</td><td>${(t.goals/t.apps).toFixed(2)}</td><td>${Math.round(t.w/t.apps*100)}%</td></tr>`;
+  const row=(k,t,btn)=>`<tr><td>${btn?`<button data-t="${esc(k)}">${esc(TEAM_LONG[k]||k)}</button>`:esc(k)}</td><td>${t.apps}</td><td>${t.goals}</td><td>${t.ast}</td><td>${(t.goals/t.apps).toFixed(2)}</td><td>${Math.round(t.w/t.apps*100)}%</td></tr>`;
   $('byTeam').innerHTML=rows.length?head+'<tbody>'+rows.map(([k,t])=>row(k,t,byTeam)).join('')+'</tbody>'+(rows.length>1?'<tfoot>'+row('Total',T,false)+'</tfoot>':''):'<tbody><tr><td class="muted">No matches yet</td></tr></tbody>';
 
   $('byFormat').textContent=['7v7','8v8','9v9'].map(f=>{const t=totals(M.filter(m=>m.format===f));return t.apps?`${f}: ${t.apps} matches, ${t.goals} goals, ${t.ast} assists (${(t.goals/t.apps).toFixed(2)} per match)`:''}).filter(Boolean).join('  ·  ');
